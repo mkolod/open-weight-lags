@@ -1,0 +1,20 @@
+record_month,model,organization,date,score,license,ties,wait_months,censored,matched_month,matched_by,matched_by_date,matched_by_score,matched_by_license,judged_at_six_months,matched_within_six
+2023-03,GPT-4 (Mar 2023),OpenAI,2023-03-14,125.73,API access,,16,0,2024-07,Llama 3.1-405B,2024-07-23,128.75,Open weights (restricted use),1,0
+2024-01,GPT-4 Turbo (Nov 2023),OpenAI,2024-01-25,126.41,API access,,6,0,2024-07,Llama 3.1-405B,2024-07-23,128.75,Open weights (restricted use),1,1
+2024-02,Claude 3 Opus,Anthropic,2024-02-29,126.88,API access,,5,0,2024-07,Llama 3.1-405B,2024-07-23,128.75,Open weights (restricted use),1,1
+2024-04,GPT-4 Turbo (Apr 2024),OpenAI,2024-04-09,127.25,API access,,3,0,2024-07,Llama 3.1-405B,2024-07-23,128.75,Open weights (restricted use),1,1
+2024-05,GPT-4o (May 2024),OpenAI,2024-05-13,128.99,API access,,7,0,2024-12,DeepSeek-V3,2024-12-26,132.32,Open weights (restricted use),1,0
+2024-06,Claude 3.5 Sonnet,Anthropic,2024-06-20,130.0,API access,,6,0,2024-12,DeepSeek-V3,2024-12-26,132.32,Open weights (restricted use),1,1
+2024-09,o1-mini,OpenAI,2024-09-12,135.82,API access,,4,0,2025-01,DeepSeek-R1,2025-01-20,138.83,Open weights (unrestricted),1,1
+2024-12,o1,OpenAI,2024-12-17,141.82,API access,,7,0,2025-07,Qwen3-235B-A22B-Thinking (Jul 2025),2025-07-25,143.78,Open weights (unrestricted),1,0
+2025-03,Gemini 2.5 Pro (Mar 2025),Google DeepMind,2025-03-31,144.03,API access,,6,0,2025-09,DeepSeek-V3.2-Exp,2025-09-29,144.98,Open weights (unrestricted),1,1
+2025-04,o3,OpenAI,2025-04-16,146.86,API access,,9,0,2026-01,Kimi K2.5,2026-01-27,148.11,Open weights (unrestricted),1,0
+2025-06,o3-pro,OpenAI,2025-06-10,147.41,API access,,7,0,2026-01,Kimi K2.5,2026-01-27,148.11,Open weights (unrestricted),1,0
+2025-08,GPT-5,OpenAI,2025-08-07,150.0,API access,,8,0,2026-04,Kimi K2.6,2026-04-20,151.06,Open weights (unrestricted),1,0
+2025-10,GPT-5 Pro,OpenAI,2025-10-07,150.74,API access,,6,0,2026-04,Kimi K2.6,2026-04-20,151.06,Open weights (unrestricted),1,1
+2025-11,Gemini 3 Pro,Google DeepMind,2025-11-18,153.22,API access,,8,0,2026-07,Kimi K3,2026-07-16,158.33,Open weights (non-commercial),1,0
+2025-12,GPT-5.2 Pro,OpenAI,2025-12-11,156.54,API access,,7,0,2026-07,Kimi K3,2026-07-16,158.33,Open weights (non-commercial),1,0
+2026-03,GPT-5.4 Pro,OpenAI,2026-03-05,159.81,API access,,7,1,,,,,,1,0
+2026-04,GPT-5.5 Pro,OpenAI,2026-04-23,163.11,API access,,6,1,,,,,,1,0
+2026-07,Claude Opus 5,Anthropic,2026-07-24,164.47,API access,,3,1,,,,,,0,0
+2026-09,GPT-6 Astra,OpenAI,2026-09-03,169.06,API access,,1,1,,,,,,0,0

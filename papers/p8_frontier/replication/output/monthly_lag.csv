@@ -1,0 +1,35 @@
+month,lag_months,open_model,open_date,open_score,open_license,open_ties,first_reached,reached_by,reached_by_date,reached_by_score,reached_by_license,reached_by_ties,frontier_model,frontier_score,left_censored
+2024-01,10,Mixtral 8x7B,2023-12-11,118.41,Open weights (unrestricted),,2023-03,GPT-4 (Mar 2023),2023-03-14,125.73,API access,,GPT-4 Turbo (Nov 2023),126.41,0
+2024-02,11,Mixtral 8x7B,2023-12-11,118.41,Open weights (unrestricted),,2023-03,GPT-4 (Mar 2023),2023-03-14,125.73,API access,,Claude 3 Opus,126.88,0
+2024-03,12,Mixtral 8x7B,2023-12-11,118.41,Open weights (unrestricted),,2023-03,GPT-4 (Mar 2023),2023-03-14,125.73,API access,,Claude 3 Opus,126.88,0
+2024-04,13,Llama 3-70B,2024-04-18,122.97,Open weights (restricted use),,2023-03,GPT-4 (Mar 2023),2023-03-14,125.73,API access,,GPT-4 Turbo (Apr 2024),127.25,0
+2024-05,14,"DeepSeek-V2 (MoE-236B, May 2024)",2024-05-07,124.71,Open weights (restricted use),,2023-03,GPT-4 (Mar 2023),2023-03-14,125.73,API access,,GPT-4o (May 2024),128.99,0
+2024-06,15,Qwen2-72B,2024-06-07,125.25,Open weights (unrestricted),,2023-03,GPT-4 (Mar 2023),2023-03-14,125.73,API access,,Claude 3.5 Sonnet,130.0,0
+2024-07,2,Llama 3.1-405B,2024-07-23,128.75,Open weights (restricted use),,2024-05,GPT-4o (May 2024),2024-05-13,128.99,API access,,Claude 3.5 Sonnet,130.0,0
+2024-08,3,Llama 3.1-405B,2024-07-23,128.75,Open weights (restricted use),,2024-05,GPT-4o (May 2024),2024-05-13,128.99,API access,,Claude 3.5 Sonnet,130.0,0
+2024-09,4,Qwen2.5-72B,2024-09-19,128.95,Open weights (unrestricted),,2024-05,GPT-4o (May 2024),2024-05-13,128.99,API access,,o1-mini,135.82,0
+2024-10,5,Qwen2.5-72B,2024-09-19,128.95,Open weights (unrestricted),,2024-05,GPT-4o (May 2024),2024-05-13,128.99,API access,,o1-mini,135.82,0
+2024-11,6,Qwen2.5-72B,2024-09-19,128.95,Open weights (unrestricted),,2024-05,GPT-4o (May 2024),2024-05-13,128.99,API access,,o1-mini,135.82,0
+2024-12,3,DeepSeek-V3,2024-12-26,132.32,Open weights (restricted use),,2024-09,o1-mini,2024-09-12,135.82,API access,,o1,141.82,0
+2025-01,1,DeepSeek-R1,2025-01-20,138.83,Open weights (unrestricted),,2024-12,o1,2024-12-17,141.82,API access,,o1,141.82,0
+2025-02,2,DeepSeek-R1,2025-01-20,138.83,Open weights (unrestricted),,2024-12,o1,2024-12-17,141.82,API access,,o1,141.82,0
+2025-03,3,DeepSeek-R1,2025-01-20,138.83,Open weights (unrestricted),,2024-12,o1,2024-12-17,141.82,API access,,Gemini 2.5 Pro (Mar 2025),144.03,0
+2025-04,4,Qwen3-235B-A22B,2025-04-28,139.14,Open weights (unrestricted),,2024-12,o1,2024-12-17,141.82,API access,,o3,146.86,0
+2025-05,5,DeepSeek-R1 (May 2025),2025-05-28,141.17,Open weights (unrestricted),,2024-12,o1,2024-12-17,141.82,API access,,o3,146.86,0
+2025-06,6,DeepSeek-R1 (May 2025),2025-05-28,141.17,Open weights (unrestricted),,2024-12,o1,2024-12-17,141.82,API access,,o3-pro,147.41,0
+2025-07,4,Qwen3-235B-A22B-Thinking (Jul 2025),2025-07-25,143.78,Open weights (unrestricted),,2025-03,Gemini 2.5 Pro (Mar 2025),2025-03-31,144.03,API access,,o3-pro,147.41,0
+2025-08,5,Qwen3-235B-A22B-Thinking (Jul 2025),2025-07-25,143.78,Open weights (unrestricted),,2025-03,Gemini 2.5 Pro (Mar 2025),2025-03-31,144.03,API access,,GPT-5,150.0,0
+2025-09,5,DeepSeek-V3.2-Exp,2025-09-29,144.98,Open weights (unrestricted),,2025-04,o3,2025-04-16,146.86,API access,,GPT-5,150.0,0
+2025-10,6,DeepSeek-V3.2-Exp,2025-09-29,144.98,Open weights (unrestricted),,2025-04,o3,2025-04-16,146.86,API access,,GPT-5 Pro,150.74,0
+2025-11,7,Kimi K2 Thinking,2025-11-06,145.87,Open weights (restricted use),,2025-04,o3,2025-04-16,146.86,API access,,Gemini 3 Pro,153.22,0
+2025-12,8,DeepSeek-V3.2,2025-12-01,146.14,Open weights (unrestricted),,2025-04,o3,2025-04-16,146.86,API access,,GPT-5.2 Pro,156.54,0
+2026-01,5,Kimi K2.5,2026-01-27,148.11,Open weights (unrestricted),,2025-08,GPT-5,2025-08-07,150.0,API access,,GPT-5.2 Pro,156.54,0
+2026-02,6,Kimi K2.5,2026-01-27,148.11,Open weights (unrestricted),,2025-08,GPT-5,2025-08-07,150.0,API access,,GPT-5.2 Pro,156.54,0
+2026-03,7,Kimi K2.5,2026-01-27,148.11,Open weights (unrestricted),,2025-08,GPT-5,2025-08-07,150.0,API access,,GPT-5.4 Pro,159.81,0
+2026-04,5,Kimi K2.6,2026-04-20,151.06,Open weights (unrestricted),,2025-11,Gemini 3 Pro,2025-11-18,153.22,API access,,GPT-5.5 Pro,163.11,0
+2026-05,6,Kimi K2.6,2026-04-20,151.06,Open weights (unrestricted),,2025-11,Gemini 3 Pro,2025-11-18,153.22,API access,,GPT-5.5 Pro,163.11,0
+2026-06,7,GLM-5.2,2026-06-16,152.07,Open weights (unrestricted),,2025-11,Gemini 3 Pro,2025-11-18,153.22,API access,,GPT-5.5 Pro,163.11,0
+2026-07,4,Kimi K3,2026-07-16,158.33,Open weights (non-commercial),,2026-03,GPT-5.4 Pro,2026-03-05,159.81,API access,,Claude Opus 5,164.47,0
+2026-08,5,Kimi K3,2026-07-16,158.33,Open weights (non-commercial),,2026-03,GPT-5.4 Pro,2026-03-05,159.81,API access,,Claude Opus 5,164.47,0
+2026-09,6,Kimi K3,2026-07-16,158.33,Open weights (non-commercial),,2026-03,GPT-5.4 Pro,2026-03-05,159.81,API access,,GPT-6 Astra,169.06,0
+2026-10,7,DeepSeek V4.1 Flash 1017,2026-10-17,158.83,Open weights (unrestricted),,2026-03,GPT-5.4 Pro,2026-03-05,159.81,API access,,GPT-6 Astra,169.06,0

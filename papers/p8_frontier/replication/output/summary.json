@@ -1,0 +1,17 @@
+{
+ "input": "eci_scores_2026-11-03.csv",
+ "input_member": "epoch_capabilities_index/eci_scores.csv",
+ "input_sha256": "01dc8746fa5638e7c01e86dea1d332e98e0b3c22e33e8fa251e2c9422fd17ba5",
+ "input_is_file_of_record": true,
+ "months": 34,
+ "lag_months": 212,
+ "mean_lag": 6.235294117647059,
+ "records": 19,
+ "matched": 15,
+ "matched_within_six": 7,
+ "judged_at_six_months": 17,
+ "output_sha256": {
+  "monthly_lag.csv": "b8b51e36eb802c74b80edd00d9d6bb7f99794a5e63d708bdf3cb2be63cb39c2c",
+  "records.csv": "a442a2c82b79df6ddf7ce240aa83a8f4ccdfa824858d2202ecc241957e283149"
+ }
+}

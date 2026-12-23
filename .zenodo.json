@@ -1,0 +1,17 @@
+{
+  "title": "How Far Behind Are Open-Weight AI Models? Code, plan, data and paper sources",
+  "upload_type": "software",
+  "description": "Code, analysis plan, stored lag estimates and paper sources for the working paper \"How Far Behind Are Open-Weight AI Models? Capability Lags, 2024–2026\" (version 14.1, 22 December 2026). The paper and its supplement are in working-paper/how_far_behind_open_weight_models.pdf. The monthly lags and waits can be rebuilt from the included Epoch Capabilities Index scores (Epoch AI, \"Capabilities & benchmarking\", epoch.ai/benchmarks, CC BY 4.0). Planned cost results that rest on Artificial Analysis data are withheld, and dropped throughput results are left out (WITHHELD.json). License: MIT for the code; CC BY 4.0 for the paper text, figures, tables, stored results and documentation.",
+  "creators": [
+    {
+      "name": "Kolodziej, Marek",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0009-6987-7525"
+    }
+  ],
+  "keywords": ["open-weight AI models", "AI capability", "Epoch Capabilities Index", "technology diffusion", "benchmarks"],
+  "access_right": "open",
+  "license": "MIT",
+  "version": "14.1",
+  "publication_date": "2026-12-22"
+}

@@ -1,0 +1,14 @@
+{
+ "deviation": "1 (proposed, pending the author; docs/decisions.md 2026-11-05)",
+ "item": "H1a coverage_at_persistence (author answer 2, 2026-11-02)",
+ "rho_hat": 0.6774975227456986,
+ "T": 34,
+ "coverage90": 0.808,
+ "mcse": 0.01245536029185828,
+ "cell": {
+  "rho": 0.8,
+  "T": 33
+ },
+ "clamped": false,
+ "note": "simulated (check 2 re-run, 2026-11-02); reporting only"
+}

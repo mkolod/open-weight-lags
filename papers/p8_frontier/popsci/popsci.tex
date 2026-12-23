@@ -1,0 +1,114 @@
+% Plain-language version of the working paper, version 14.1 (22 December 2026). Numbers are macros
+% from ../paper/tables/macros.tex or values stated in the paper.
+% Render: `make p8-paper` from the repository root (all three PDFs). PDFs are never committed.
+\documentclass[12pt]{article}
+\usepackage[paperwidth=7.5in,paperheight=10.75in,left=0.6in,right=0.6in,top=0.85in,bottom=0.8in,
+  headsep=16pt,footskip=26pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{NotoSerif}[Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,
+  BoldItalicFont=*-BoldItalic]
+\setsansfont{Source Sans 3}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\definecolor{ink}{HTML}{1B2420}
+\definecolor{accent}{HTML}{2E6B4F}
+\definecolor{rulecol}{HTML}{B8C4BE}
+\captionsetup{font={footnotesize,sf,color=accent},labelformat=empty,justification=raggedright,
+  singlelinecheck=false,skip=4pt}
+\usepackage[colorlinks=true,urlcolor=accent]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\bfseries\color{accent}TECHNOLOGY\ \ {\mdseries/}\ \ ARTIFICIAL INTELLIGENCE}
+\fancyfoot[L]{\sffamily\scriptsize\strut\color{accent}Based on a working paper\ \ \textbullet\ \ December 2026}
+\fancyfoot[R]{\sffamily\scriptsize\strut\color{ink}\thepage}
+\renewcommand{\headrule}{{\color{rulecol}\hrule height 0.5pt}}
+\renewcommand{\footrulewidth}{0pt}
+\linespread{1.12}
+\setlength{\parskip}{8pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\input{../paper/tables/macros.tex}
+\newcommand{\headline}[1]{{\fontsize{30}{34}\selectfont\bfseries\color{ink}#1\par}\vspace{6pt}}
+\newcommand{\subhead}[1]{\vspace{8pt}{\Large\bfseries\color{ink}#1\par}}
+
+\begin{document}
+\raggedright
+\color{ink}
+
+\headline{Half a year behind}
+{\Large\color{accent} From January 2024 to October 2026, the best downloadable AI models trailed the public leaders by about six months on one
+broad measure. Whether that is close enough depends on what you need them for.\par}
+\vspace{4pt}
+
+A hospital wants an AI model that never sends a patient's record to someone else's computer. A small company
+wants one it can retrain on its own files. Both need a model they can hold: one whose weights, the
+learned parameters, can be downloaded. The best-known models can't be. So what do the hospital and the company
+give up?
+
+A study by Marek Kolodziej measures the answer in time. For each month, it takes the best score on a broad set of AI
+tests among models whose weights could be downloaded. Then it looks back to see when any publicly available
+model had first reached that score.
+
+\begin{figure}[H]
+\includegraphics[width=\textwidth]{figures/popsci_lag.pdf}
+\caption{The line gives the gap in months. The shaded strip, three to nine months, is the study's reference range, chosen before the analysis as ``about six months.''}
+\end{figure}
+
+From January 2024 to October 2026 the gap averaged just over six months. That average hides a bumpy ride. In
+June 2024 downloadable models were 15 months behind. One month later they were two months behind, and since then
+the gap has bounced between one and eight. The June figure is shaky, though. It turns on half a point of test score, less than the margin
+of error, and on a newer version of the same index it is five months instead of 15. The average hardly moves.
+
+\subhead{What six months buys}
+
+Six months sounds short. In this field it is a fair amount of progress. At the pace of recent years, the length of
+task that the leading models could finish half the time doubled once or nearly twice in six months. That is a rough yardstick, not a test of any two models.
+
+For plenty of work, that hardly matters. If last year's best model already did the job, a downloadable one
+may well do it too. If only the newest model can do it, the wait can be long: of the \XJudged{} record scores old enough to judge, only \XWithin{} were matched within six months.
+
+The size of the gap also depends on how you look. Count a model as caught up once the leader is no longer
+clearly better, and the gap shrinks to a little over three months. Look only at some of the hardest tests, and it
+stretches to nine months or more. Chinese downloadable models trailed by about seven months and American ones
+by about nine.
+
+\subhead{A lead that lasts months}
+
+Turn the question around and it becomes one about the companies in front. Of \KMn{} record scores since 2023, \KMevents{} were
+matched by a downloadable model before the study ended, after a typical wait of seven months. Rival labs, open or
+closed, were quicker: one of them typically matched a record within about three months. A top score doesn't stay special for long.
+
+That is not the same as losing customers. A company can keep its users with a better product, a trusted name or
+a model it hasn't released. The tests can't see any of that. They also can't see what labs run only
+inside their own walls, and there are signs that those models are improving quickly.
+
+\subhead{Closing, or not?}
+
+The tempting next question is whether the downloadable models are catching up. The study can't say. The best
+estimate has the gap shrinking by a little over a month a year, but that comes from one drop in the summer of 2024, and
+the data fit a gap that is closing fast and one that is widening fast.
+
+For anyone writing rules, that is a reason for care. The median wait for a downloadable model to match a record score was seven months, and a download can't be taken back. But a test score isn't a dangerous skill. A particular risk could spread sooner or later than that, so each one needs its own clock.
+
+And for the hospital and the company, the lesson is a simple one. Don't ask how far behind the downloadable models
+are in general. Pick a model you can run and are licensed to use, and test it on a sample of your own work.
+
+\subhead{Source}
+{\sffamily\footnotesize Marek Kolodziej, ``How Far Behind Are Open-Weight AI Models? Capability Lags,
+2024--2026,'' working paper, version 14.1. The figure is Figure 1 redrawn in plain language.\par}
+
+\vspace{6pt}
+{\sffamily\footnotesize\color{accent!70!black} \textbf{About the study.} The author froze the main
+analysis plan and code internally before running it; some checks were added afterwards and are exploratory. The
+plan also included a comparison of what open and closed models cost per finished task. It was run but is not
+reported. It used prices, token counts and scores that originate with the company Artificial Analysis and came through a dataset
+published by Louis Yiven Zhu (version 1.0.1). The author withheld the results because it was unclear whether they may be published; requests
+to the company had not been answered. The author says that what the comparison showed played no part. Tests of drug approvals, power plants and chip capacity were also run and are left out because
+the study is now only about the gap. Scores come from Epoch AI (CC BY 4.0) and task lengths from METR (CC BY 4.0). The author used an
+AI assistant (Claude, Anthropic) for coding and drafting and reviewed all content, for which the author is
+responsible.\par}
+
+\end{document}
