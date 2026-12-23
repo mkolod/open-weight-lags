@@ -13,5 +13,7 @@ data/interim/
 *.toc
 *.bbl
 *.blg
-papers/*/paper/*.pdf
-papers/*/popsci/*.pdf
+open_weight_lags/paper/*.pdf
+open_weight_lags/popsci/*.pdf
+build/
+renv/.gitignore

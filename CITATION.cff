@@ -6,10 +6,11 @@ authors:
   - family-names: Kolodziej
     given-names: Marek
     orcid: "https://orcid.org/0009-0009-6987-7525"
-version: "14.1"
+version: "14.2"
 date-released: 2026-12-22
 license: [MIT, CC-BY-4.0]
 repository-code: "https://github.com/mkolod/open-weight-lags"
+doi: 10.5281/zenodo.25554801
 preferred-citation:
   type: article
   title: "How Far Behind Are Open-Weight AI Models? Capability Lags, 2024–2026"

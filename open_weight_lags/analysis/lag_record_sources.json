@@ -1,0 +1,15 @@
+{
+ "sources_sha256": {
+  "findings.yaml": "3c8483d008f4cf5b6426e1beadedbdd972b60362b9af206cea8c93c58d862fc1",
+  "postfreeze/coverage_at_persistence.json": "d9c7c2e085a5067bd8db2bb298885e6c4b88b2e08640e0d3048f2f060aadf837",
+  "postfreeze/v3_postfreeze.json": "91d71f1f9baeac3b282a158c19ba9b428d94aeb7024f927088a8fa6d833a340f",
+  "postfreeze/v6_postfreeze.json": "9fd6f560e4f9fe5a23699ab2a49f95f9b00fad77da972dba00f09b958df04c1c",
+  "postfreeze/v12_postfreeze.json": "be550ab6c6cb93496d93a17868e316153f657d23a7229bf120dab5ae2214a3cd",
+  "postfreeze/corrected_draws.json": "7082c8e23c7f89db7ecf37e40a2181550e96996cc35e69e120fbea4cbd51ae19",
+  "postfreeze/records_and_trends.json": "12caffba1aca4185ca8cab7e487558cbc2d5d8a0be1880608851246840069544",
+  "postfreeze/corrected_design_checks.json": "85618b91fc397a24ba0a81dedea8202dc8eaa948dd2af966b6915c235a7d94fa",
+  "postfreeze/joint_samples_and_files.json": "93b182029112a3fb967d95bdfbefd169dd78e4a651c59b7109993bca2e851091",
+  "postfreeze/v12_2_postfreeze.json": "7eb96cf4ea7e3a5b5a93d982810e538d6fb4d0dd53b33129bcd58fe6a2363b47"
+ },
+ "lag_record_sha256": "7eca511644f0a408c69a78fff07485fa4b5c12a47949196d2b3a3662ab380e0e"
+}

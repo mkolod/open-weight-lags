@@ -1,167 +1,328 @@
 {
- "note": "What differs between this repository and the author's internal one, for this paper's files. sha256 values are those of the internal originals.",
+ "note": "What differs between this repository and the author's internal one, for this paper's files. File names are those of this repository; sha256 values are those of the internal originals.",
  "withheld_results": {
   "what": "H1c (cost per task of open and closed models) with its later extensions, S2 (price premium), the lag on the capability scale of Zhu (2026), and the dollar conversions of section 11",
   "why": "their inputs originate with Artificial Analysis; whether results derived from them may be published was unclear, and the provider had not answered by 22 December 2026",
   "files": [
    {
-    "file": "papers/p8_frontier/analysis/findings.yaml",
+    "file": "findings.yaml",
     "original_sha256": "3c8483d008f4cf5b6426e1beadedbdd972b60362b9af206cea8c93c58d862fc1"
    },
    {
-    "file": "papers/p8_frontier/analysis/postfreeze/v3_postfreeze.json",
+    "file": "postfreeze/v3_postfreeze.json",
     "original_sha256": "91d71f1f9baeac3b282a158c19ba9b428d94aeb7024f927088a8fa6d833a340f"
    },
    {
-    "file": "papers/p8_frontier/analysis/postfreeze/v6_postfreeze.json",
+    "file": "postfreeze/v6_postfreeze.json",
     "original_sha256": "9fd6f560e4f9fe5a23699ab2a49f95f9b00fad77da972dba00f09b958df04c1c"
    },
    {
-    "file": "papers/p8_frontier/analysis/postfreeze/v12_postfreeze.json",
+    "file": "postfreeze/v12_postfreeze.json",
     "original_sha256": "be550ab6c6cb93496d93a17868e316153f657d23a7229bf120dab5ae2214a3cd"
    },
    {
-    "file": "papers/p8_frontier/analysis/postfreeze/v12_2_postfreeze.json",
+    "file": "postfreeze/v12_2_postfreeze.json",
     "original_sha256": "7eb96cf4ea7e3a5b5a93d982810e538d6fb4d0dd53b33129bcd58fe6a2363b47"
    }
   ],
-  "files_note": "findings.yaml is the frozen run's full result file. The lag results of these files are in papers/p8_frontier/analysis/lag_record.json."
+  "files_note": "Internal files, not in this repository. findings.yaml is the frozen run's full result file. The lag results of these files are in open_weight_lags/analysis/lag_record.json."
  },
  "dropped_results": {
   "what": "throughput tests H2a-c and S3-S5 (drug approvals, generating capacity, chip capacity)",
   "why": "the paper is now only about lags; the author chose to leave the estimates out. No license prevents their release.",
   "files": [
    {
-    "file": "papers/p8_frontier/analysis/lag_record.json, as in version 14 (with these estimates)",
+    "file": "lag_record.json, as in version 14 (with these estimates)",
     "original_sha256": "f7334096a6b95800d77290a390109372afd4aee0ed13810ca0bd3340b4a86c57"
    },
    {
-    "file": "papers/p8_frontier/analysis/findings.yaml",
+    "file": "findings.yaml",
     "original_sha256": "3c8483d008f4cf5b6426e1beadedbdd972b60362b9af206cea8c93c58d862fc1"
    }
   ]
  },
  "redacted": [
   {
-   "file": "preregistration/p8_frontier.md",
+   "file": "preregistration/analysis_plan.md",
    "original_sha256": "31135e76547c5e5a1c29ef857a353ec802c8ab829d6acf7325d9cb004c258c05",
-   "removed": "two places in sections 6.3 and 11: ratios of agentic to benchmark token counts; a notice was added at the top"
-  },
-  {
-   "file": "config/p8_prereg.yaml",
-   "original_sha256": "3e284a9d88a573a8b7caded83aa32ca277d3eba75a7f9cfc2d590c694fb2e5cd",
-   "removed": "magnitudes.token_source.metr_multipliers_by_family: the same ratios"
+   "removed": "two places in sections 6.3 and 11: ratios of agentic to benchmark token counts. References to other studies by the author and to internal files are replaced by neutral wording in brackets; a notice at the top says so. No hypothesis, rule, threshold or date is changed."
   }
  ],
  "adapted": [
   {
-   "file": "papers/p8_frontier/replication/README.md",
-   "original_sha256": "d29ac877e63afc53c47565e26fa51d9882f36a0b02f72b567174912a5edf71d1",
-   "change": "description, comments or pointers only; no computation changed"
+   "file": "Makefile",
+   "original_sha256": "d2c4916082432ba866f4597b7a0e68b43504dc1b09a46f777a9a657fac846004",
+   "change": "names, comments or pointers only; no computation changed"
   },
   {
-   "file": "pyproject.toml",
-   "original_sha256": "534d11f9ccb3488206b078e35b690694037f623a6f9612af6666ceae88dc9b43",
-   "change": "description, comments or pointers only; no computation changed"
+   "file": "R/figures/theme_paper.R",
+   "original_sha256": "890b010ce20dd9be83b65fde6a62fe631f00ba56902ef08d62c249dc26669f43",
+   "change": "helpers the figures don't use are left out; comments"
   },
   {
-   "file": "tests/estimators/test_p8_lag_table.py",
-   "original_sha256": "bc07641ca3aaa185256c38fc6771a83de25fd095f7d1f9fed04730bff9a1775a",
-   "change": "description, comments or pointers only; no computation changed"
-  },
-  {
-   "file": "src/ailabor/analysis/p1_rates.py",
-   "original_sha256": "6b9490349d28ea1c1b61fd873b276baed8c956c78332af2767f265885db1a0d7",
-   "change": "only the functions the lag results use; their code is unchanged"
-  },
-  {
-   "file": "src/ailabor/analysis/p8_estimators.py",
-   "original_sha256": "655564488aaa3b340ae3e17fe41d2ec63947a88b89590851b623675821fa3009",
-   "change": "only the functions the lag results use; their code is unchanged"
-  },
-  {
-   "file": "src/ailabor/analysis/p8_load.py",
-   "original_sha256": "7b554a8219098961873a0a851b7b7d3453a6fd28985dd0a0961f48b17dc12dad",
-   "change": "only the functions the lag results use; their code is unchanged"
-  },
-  {
-   "file": "src/ailabor/analysis/p8_analysis.py",
-   "original_sha256": "a34be43174003c186c1fc80566f0c7ada91b17745683f208a0960237497f0970",
-   "change": "only the functions the lag results use; their code is unchanged"
-  },
-  {
-   "file": "src/ailabor/analysis/p8_looks.py",
-   "original_sha256": "1300beec26516228afc09adcbdd3ad914afa4f35354b6a634a1d23aecb0c9bbf",
-   "change": "only the functions the lag results use; their code is unchanged"
-  },
-  {
-   "file": "src/ailabor/analysis/p8_sim.py",
-   "original_sha256": "0c8308f25c2660339abb1578fb2a8093246eac8d1cb659f0440b526e7720428e",
-   "change": "only the functions the lag results use; their code is unchanged"
-  },
-  {
-   "file": "src/ailabor/analysis/p8_dryrun.py",
-   "original_sha256": "0c36874636f5ec922087e20becb009f7a1495cb5a7698f4f165c5c808bf63345",
-   "change": "only the functions the lag results use; their code is unchanged"
-  },
-  {
-   "file": "src/ailabor/analysis/p8_fix.py",
-   "original_sha256": "4b32c0f131219f418b2c22ff63740e8cc4601098b1123b326c9ae428c181142b",
-   "change": "only the functions the lag results use; their code is unchanged"
-  },
-  {
-   "file": "src/ailabor/analysis/p8post_v3.py",
-   "original_sha256": "dd6f1c0f9e870a38fc3b52c1692f2d23102b381045643a1da56ec72035a0cc4c",
-   "change": "only the functions the lag results use; their code is unchanged"
-  },
-  {
-   "file": "src/ailabor/analysis/p8post_v6.py",
-   "original_sha256": "5eeec05ceb936d27b60a31bea20c0d05364382c80ee7e6bdef55f4f7685c51f8",
-   "change": "only the functions the lag results use; their code is unchanged"
-  },
-  {
-   "file": "src/ailabor/analysis/p8post_v12_2.py",
-   "original_sha256": "9f56ef48dd1bd3f44ab275a3b3ac99dd29eafad2235c19745acbdf9743bcec3f",
-   "change": "only the functions the lag results use; their code is unchanged"
-  },
-  {
-   "file": "src/ailabor/analysis/p8post_v13_1.py",
-   "original_sha256": "dc3068d6731c9e7fa6aab5457f18ce3b0b868d5c36de13c8220146f665152ae9",
-   "change": "only the functions the lag results use; their code is unchanged"
-  },
-  {
-   "file": "src/ailabor/utils/io.py",
-   "original_sha256": "3fff0731a59a8aaff5b81889e0d3f17f542dbe7a8520ed018c8fa202ff896f05",
-   "change": "only the functions the lag results use; their code is unchanged"
-  },
-  {
-   "file": "src/ailabor/analysis/p8_run.py",
-   "original_sha256": "bd3c9b0e793187bd2c8bd498788f8372e50749db9f16f2dc25bcab52524d65ee",
-   "change": "reads the cut-off from the config; the guard of the frozen run is left out"
-  },
-  {
-   "file": "config/p8_dryrun.yaml",
+   "file": "config/dryrun.yaml",
    "original_sha256": "16dbb1e815fd36dabad021397a86dbc29820f8187803b7a599c74644b2ce86ea",
-   "change": "only the checks of the lag; values unchanged"
+   "change": "only the settings the lag results read; values unchanged"
   },
   {
-   "file": "papers/p8_frontier/analysis/dryrun/fix_summary.json",
+   "file": "config/inference_and_benchmarks.yaml",
+   "original_sha256": "12512d8e3c3a8391544dbf7e2ff246a2f643ab03846377a5324f3e3c3e2cf751",
+   "change": "only the settings the lag results read; values unchanged"
+  },
+  {
+   "file": "config/prereg.yaml",
+   "original_sha256": "3e284a9d88a573a8b7caded83aa32ca277d3eba75a7f9cfc2d590c694fb2e5cd",
+   "change": "only the settings the lag results read; values unchanged"
+  },
+  {
+   "file": "open_weight_lags/analysis/correction_2026-12-22_eci_interval.md",
+   "original_sha256": "dbd1e242a06dc82816b54bc1f7893da0e3ba0be6bbce5105366c12fdd83d5954",
+   "change": "names, comments or pointers only; no computation changed"
+  },
+  {
+   "file": "open_weight_lags/analysis/dryrun/fix_summary.json",
    "original_sha256": "e61fc4f4da60cee34e1ce7863c8c68078036260b7a4a676f91b6128429de0040",
    "change": "only the checks of the lag; values unchanged"
   },
   {
-   "file": "papers/p8_frontier/analysis/dryrun/summary.json",
+   "file": "open_weight_lags/analysis/dryrun/realdry_summary.json",
+   "original_sha256": "1bfd99b88f04745a0d6c0cb2456d4fdfa506be160d98900d769ddcab0b235229",
+   "change": "only the checks of the lag; values unchanged"
+  },
+  {
+   "file": "open_weight_lags/analysis/dryrun/summary.json",
    "original_sha256": "e589f84586da5d7b3ba7642a6a2fa438fd321a7f38229cfae0c8fac2c6258b79",
    "change": "only the checks of the lag; values unchanged"
   },
   {
-   "file": "papers/p8_frontier/analysis/dryrun/realdry_summary.json",
-   "original_sha256": "1bfd99b88f04745a0d6c0cb2456d4fdfa506be160d98900d769ddcab0b235229",
-   "change": "only the checks of the lag; values unchanged"
+   "file": "open_weight_lags/analysis/figures/make_figures.R",
+   "original_sha256": "5ff087b105df5ed93e40d45edd80427f1fb457a0a58b90dbc5ff5b7a137b13bf",
+   "change": "names, comments or pointers only; no computation changed"
+  },
+  {
+   "file": "open_weight_lags/analysis/figures/make_inputs.py",
+   "original_sha256": "0e7a45219578180eb2793362437abe91db11abd81f5c35f34a2ec20f0d61fe93",
+   "change": "names, comments or pointers only; no computation changed"
+  },
+  {
+   "file": "open_weight_lags/analysis/lag_record.json",
+   "original_sha256": "9d9dc7e7466914c74bdb2df4e641b862947325f0715e059fe71dc4705b5c0636",
+   "change": "text fields that named internal files; every number unchanged"
+  },
+  {
+   "file": "open_weight_lags/analysis/make_lag_record.py",
+   "original_sha256": "eaad18ab7a3608df8a7e338d9e39a92f3235beeedd06c20f7f1d46e84641baf2",
+   "change": "names, comments or pointers only; no computation changed"
+  },
+  {
+   "file": "open_weight_lags/analysis/postfreeze/corrected_design_checks.json",
+   "original_sha256": "665702504a855c4b4f9ff93cc334ad009710b699c0966c5bb1b5d28dddb9fdac",
+   "change": "text fields that named internal files; every number unchanged"
+  },
+  {
+   "file": "open_weight_lags/analysis/postfreeze/corrected_draws.json",
+   "original_sha256": "e9ab674431cce0fb5adab1f44693fb1ba1fe5af5056fd703db6b3ce82e7d0982",
+   "change": "text fields that named internal files; every number unchanged"
+  },
+  {
+   "file": "open_weight_lags/analysis/postfreeze/coverage_at_persistence.json",
+   "original_sha256": "1ac6eaa1a41fb667ecc16cc3d7487e4c7ab2c432442ecc164553ce00ee9d82de",
+   "change": "text fields that named internal files; every number unchanged"
+  },
+  {
+   "file": "open_weight_lags/analysis/postfreeze/joint_samples_and_files.json",
+   "original_sha256": "2fdb50b09664044deda784de295ab0cd13bc3f33e086d3fe536606780a94e19f",
+   "change": "text fields that named internal files; every number unchanged"
+  },
+  {
+   "file": "open_weight_lags/analysis/postfreeze/records_and_trends.json",
+   "original_sha256": "3048e51b52d216be9d8f15a3d3a661c32f900e1bb5638540b9adeba6ab5bb834",
+   "change": "text fields that named internal files; every number unchanged"
+  },
+  {
+   "file": "open_weight_lags/build.sh",
+   "original_sha256": "cb63b696f3bd5f2c1a09fd056e48d39c1cae8b5ecc33140f017aebe9111a6aef",
+   "change": "names, comments or pointers only; no computation changed"
+  },
+  {
+   "file": "open_weight_lags/figures/catchup.json",
+   "original_sha256": "e340b19619533b7919edb8efecd06fc22c8769f80ef89d031765f068e57c6efb",
+   "change": "names, comments or pointers only; no computation changed"
+  },
+  {
+   "file": "open_weight_lags/figures/lag_robustness.json",
+   "original_sha256": "6ecea0afafab1dbedc48875f4a8f395e8e1ef76ee98c9b46a377533418620eb5",
+   "change": "names, comments or pointers only; no computation changed"
+  },
+  {
+   "file": "open_weight_lags/figures/lags.json",
+   "original_sha256": "d342d4bbae4a81666f14a850767538a961daf5d06a9b3ae56b400243cf073d4a",
+   "change": "names, comments or pointers only; no computation changed"
+  },
+  {
+   "file": "open_weight_lags/figures/records.json",
+   "original_sha256": "18a6ae88ff9337c4314b5b8a60437feb8b7079c93e4dc3c1354c19c85297104d",
+   "change": "names, comments or pointers only; no computation changed"
+  },
+  {
+   "file": "open_weight_lags/paper/make_tables.py",
+   "original_sha256": "3ba0d24e81c0c8b7012d77aa6b698be4c443259cbaff6307921f64ac24a07fe6",
+   "change": "names, comments or pointers only; no computation changed"
+  },
+  {
+   "file": "open_weight_lags/paper/paper.tex",
+   "original_sha256": "e4895eb94e2dc470a0475527bd043e4af1601f66cdd5eb8e767babb30aae60c2",
+   "change": "version number, file and module names"
+  },
+  {
+   "file": "open_weight_lags/paper/supplement.tex",
+   "original_sha256": "82a7f4b83e7831f5f35eed10fa2507067b1595012ee9428afb56678b2e0f29e4",
+   "change": "version number, file and module names"
+  },
+  {
+   "file": "open_weight_lags/popsci/popsci.tex",
+   "original_sha256": "2532dc95ad05ac8946dfe4c22fa571ef6fdcea45f70f2736468d1c113ec58b1e",
+   "change": "version number, file and module names"
+  },
+  {
+   "file": "open_weight_lags/replication/README.md",
+   "original_sha256": "d29ac877e63afc53c47565e26fa51d9882f36a0b02f72b567174912a5edf71d1",
+   "change": "names, comments or pointers only; no computation changed"
+  },
+  {
+   "file": "preregistration/amendment_2026-11-11.md",
+   "original_sha256": "16bfeac8debcf825f86f7c9f005aaa891b0709f6f8bfeb982ad75a108244cf6f",
+   "change": "references to internal files and other studies"
+  },
+  {
+   "file": "preregistration/amendment_2026-12-22.md",
+   "original_sha256": "11c8b24b98a9809f24ec9c302a75ea3e6ca57c00a3ee700d279251e907512c44",
+   "change": "references to internal files; a dated correction note added at the end"
+  },
+  {
+   "file": "pyproject.toml",
+   "original_sha256": "534d11f9ccb3488206b078e35b690694037f623a6f9612af6666ceae88dc9b43",
+   "change": "packages this paper doesn't use are left out; versions unchanged"
+  },
+  {
+   "file": "renv.lock",
+   "original_sha256": "9e46e837d684d6f8d3c555ca3ba681a88075f279e52b10d99824d13ede93c602",
+   "change": "packages this paper doesn't use are left out; versions unchanged"
+  },
+  {
+   "file": "src/open_weight_lags/__init__.py",
+   "original_sha256": "f0d808533bc7dbc567d17b76d51e538c4e5e74713d88dd112b3b27f7c0fa0447",
+   "change": "names, comments and imports; functions and branches this paper doesn't use are left out; the computation is unchanged"
+  },
+  {
+   "file": "src/open_weight_lags/corrected_design_checks.py",
+   "original_sha256": "d6f56533d0cfedc8ba825799daa29d4ae7facb85def028f86268809b17bd12d0",
+   "change": "names, comments and imports; functions and branches this paper doesn't use are left out; the computation is unchanged"
+  },
+  {
+   "file": "src/open_weight_lags/corrected_draws.py",
+   "original_sha256": "dc3068d6731c9e7fa6aab5457f18ce3b0b868d5c36de13c8220146f665152ae9",
+   "change": "names, comments and imports; functions and branches this paper doesn't use are left out; the computation is unchanged"
+  },
+  {
+   "file": "src/open_weight_lags/correlated_errors.py",
+   "original_sha256": "9f56ef48dd1bd3f44ab275a3b3ac99dd29eafad2235c19745acbdf9743bcec3f",
+   "change": "names, comments and imports; functions and branches this paper doesn't use are left out; the computation is unchanged"
+  },
+  {
+   "file": "src/open_weight_lags/coverage_at_persistence.py",
+   "original_sha256": "31d759e5a555127efaed8df19cf48576e7e9006c67242ea941e4ced97c995b74",
+   "change": "names, comments and imports; functions and branches this paper doesn't use are left out; the computation is unchanged"
+  },
+  {
+   "file": "src/open_weight_lags/design_checks.py",
+   "original_sha256": "0c36874636f5ec922087e20becb009f7a1495cb5a7698f4f165c5c808bf63345",
+   "change": "names, comments and imports; functions and branches this paper doesn't use are left out; the computation is unchanged"
+  },
+  {
+   "file": "src/open_weight_lags/interval_comparison.py",
+   "original_sha256": "4b32c0f131219f418b2c22ff63740e8cc4601098b1123b326c9ae428c181142b",
+   "change": "names, comments and imports; functions and branches this paper doesn't use are left out; the computation is unchanged"
+  },
+  {
+   "file": "src/open_weight_lags/joint_samples_and_files.py",
+   "original_sha256": "95b530a3b98c32c4a92121e15f137b9ad8f006537c28a72f59510c3321ae8cec",
+   "change": "names, comments and imports; functions and branches this paper doesn't use are left out; the computation is unchanged"
+  },
+  {
+   "file": "src/open_weight_lags/lag.py",
+   "original_sha256": "655564488aaa3b340ae3e17fe41d2ec63947a88b89590851b623675821fa3009",
+   "change": "names, comments and imports; functions and branches this paper doesn't use are left out; the computation is unchanged"
+  },
+  {
+   "file": "src/open_weight_lags/lag_results.py",
+   "original_sha256": "a34be43174003c186c1fc80566f0c7ada91b17745683f208a0960237497f0970",
+   "change": "names, comments and imports; functions and branches this paper doesn't use are left out; the computation is unchanged"
+  },
+  {
+   "file": "src/open_weight_lags/load.py",
+   "original_sha256": "7b554a8219098961873a0a851b7b7d3453a6fd28985dd0a0961f48b17dc12dad",
+   "change": "names, comments and imports; functions and branches this paper doesn't use are left out; the computation is unchanged"
+  },
+  {
+   "file": "src/open_weight_lags/monitoring_and_chains.py",
+   "original_sha256": "5eeec05ceb936d27b60a31bea20c0d05364382c80ee7e6bdef55f4f7685c51f8",
+   "change": "names, comments and imports; functions and branches this paper doesn't use are left out; the computation is unchanged"
+  },
+  {
+   "file": "src/open_weight_lags/november_checks.py",
+   "original_sha256": "dd6f1c0f9e870a38fc3b52c1692f2d23102b381045643a1da56ec72035a0cc4c",
+   "change": "names, comments and imports; functions and branches this paper doesn't use are left out; the computation is unchanged"
+  },
+  {
+   "file": "src/open_weight_lags/paths.py",
+   "original_sha256": "3fff0731a59a8aaff5b81889e0d3f17f542dbe7a8520ed018c8fa202ff896f05",
+   "change": "names, comments and imports; functions and branches this paper doesn't use are left out; the computation is unchanged"
+  },
+  {
+   "file": "src/open_weight_lags/records_and_trends.py",
+   "original_sha256": "bcff5090f8a74829e2e2b4039d63b473cb17e7a9b1f6eaeab86898f8af903e73",
+   "change": "names, comments and imports; functions and branches this paper doesn't use are left out; the computation is unchanged"
+  },
+  {
+   "file": "src/open_weight_lags/settings.py",
+   "original_sha256": "bd3c9b0e793187bd2c8bd498788f8372e50749db9f16f2dc25bcab52524d65ee",
+   "change": "names, comments and imports; functions and branches this paper doesn't use are left out; the computation is unchanged"
+  },
+  {
+   "file": "src/open_weight_lags/simulate.py",
+   "original_sha256": "0c8308f25c2660339abb1578fb2a8093246eac8d1cb659f0440b526e7720428e",
+   "change": "names, comments and imports; functions and branches this paper doesn't use are left out; the computation is unchanged"
+  },
+  {
+   "file": "src/open_weight_lags/tipping_points.py",
+   "original_sha256": "1300beec26516228afc09adcbdd3ad914afa4f35354b6a634a1d23aecb0c9bbf",
+   "change": "names, comments and imports; functions and branches this paper doesn't use are left out; the computation is unchanged"
+  },
+  {
+   "file": "src/open_weight_lags/trend_inference.py",
+   "original_sha256": "6b9490349d28ea1c1b61fd873b276baed8c956c78332af2767f265885db1a0d7",
+   "change": "names, comments and imports; functions and branches this paper doesn't use are left out; the computation is unchanged"
+  },
+  {
+   "file": "tests/test_lag.py",
+   "original_sha256": "4d7bbd4523fd4b52f68ad55d11585ff787a14c5698ffb6cf86583fae43191cc9",
+   "change": "names, comments or pointers only; no computation changed"
+  },
+  {
+   "file": "tests/test_lag_table.py",
+   "original_sha256": "bc07641ca3aaa185256c38fc6771a83de25fd095f7d1f9fed04730bff9a1775a",
+   "change": "names, comments or pointers only; no computation changed"
+  },
+  {
+   "file": "working-paper/how_far_behind_open_weight_models.pdf",
+   "original_sha256": "e0379f9df8a891deacf45213782608eaa3b1b1012cb3e99035c9117fd01c9c67",
+   "change": "names, comments or pointers only; no computation changed"
   }
  ],
  "not_included": [
-  "the internal decision log and notes (docs/)",
+  "the author's internal decision log and notes",
+  "settings and code of the planned analyses that the paper doesn't report",
   "reviews of earlier drafts and the replies",
   "Epoch's full zip: it also holds benchmarks this paper doesn't use, two of them run or hosted by Artificial Analysis (SciCode, CritPt). The index tables and samples are included."
  ]

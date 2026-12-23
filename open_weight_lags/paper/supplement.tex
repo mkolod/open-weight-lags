@@ -1,0 +1,614 @@
+% Working paper, version 14.2 (2026-12-22), supplement. Render with paper.tex (see its header; `make paper`).
+% Numbers: ../analysis/lag_record.json through tables/ (make_tables.py), or quoted from the preregistration,
+% data/provenance.jsonl and the author's internal decision log.
+\documentclass[11pt]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage[authoryear,round]{natbib}
+\usepackage{xr-hyper}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=3pt}
+\usepackage{xurl}
+\usepackage{adjustbox}
+\usepackage[section]{placeins}
+\usepackage{float}
+% Supplement sections are lettered (Supplement A, B, ...) so they cannot be confused with the
+% secondary hypotheses S1--S6.
+\renewcommand{\thesection}{\Alph{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\makeatletter
+\newcommand{\tabinput}[1]{\@@input #1 }
+\makeatother
+\input{tables/macros.tex}
+\newcommand{\lab}[1]{\emph{#1}}
+\newcommand{\main}[1]{main text, Section~\ref{M-#1}}
+\providecommand{\supp}[1]{Supplement~\ref{#1}}
+
+\title{Supplement to ``How Far Behind Are Open-Weight AI Models?\\ Capability Lags, 2024--2026''}
+\author{Marek Kolodziej}
+\date{Version 14.1, 22 December 2026}
+
+\hypersetup{pdftitle={Supplement to How Far Behind Are Open-Weight AI Models?},pdfauthor={Marek Kolodziej}}
+\externaldocument[M-]{paper}
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+\noindent The main paper measures how many months the best open-weight AI model trailed the public frontier.
+This supplement gives the inputs (A), the lag under every definition (B), what score error and the revised index do to the results (C), waits
+for individual records (D), the full record of the two planned tests (E), deviations and the fate of every planned analysis (F), the status and
+reproduction of each result (G), and source notes (H).
+
+Supplement sections are lettered, while S1--S6 refer to the plan's secondary hypotheses. The plan was internally prespecified: frozen in our own
+repository before the designated run, not registered publicly. Exploratory analyses were specified in the decision log before they ran, after earlier
+results had been seen.
+\tableofcontents
+
+%==================================================================================================
+\section{Data, licenses and inputs}\label{sec:data}
+
+\begin{table}[!ht]
+\centering\small
+\caption{Input manifest. Retrieval times UTC from \texttt{data/provenance.jsonl}; sha256 prefix of the
+file the loader reads. License status distinguishes a stated license, no license found, and
+permission granted.}\label{tab:manifest}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.7cm} >{\raggedright\arraybackslash}p{2.6cm} l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+Input (use) & File & Retrieved & sha256 & License status \\
+\midrule
+Epoch Benchmarking Hub incl.\ ECI \citep{epocheci} (H1a, H1b, S1, S6) & benchmark\_\allowbreak data.zip & 2026-11-03 07:11 & 8c460ae734 & CC BY 4.0 \\
+LMArena history \citep{lmarena2026} (robustness) & text\_\allowbreak full.parquet & 2026-11-03 07:11 & 9884f233e9 & CC BY 4.0 \\
+METR Time Horizons 1.1 \citep{metr2026th11} (doubling times) & benchmark\_\allowbreak results\_1\_1.yaml & 2026-11-12 15:54 & aae31902b0 & CC BY 4.0 (METR's permission, 18 November 2026); aggregates only \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Where the lag's inputs come from.} Every lag in this paper rests on Epoch's Benchmarking Hub, with
+its release dates, organizations and accessibility labels, except the LMArena row. The hub also redistributes
+two benchmarks that Artificial Analysis runs or hosts (SciCode and CritPt). Epoch flags both as outside the ECI, and
+neither has a cell in the file from which Epoch computes the index. The six single-benchmark rows
+use other benchmarks. No lag uses a price or a token count.
+
+\paragraph{What the index is made of.} The file of 3 November holds 2,859 scores on 57 benchmarks. Epoch ran some itself and took others from independent leaderboards;
+for older benchmarks it also uses developers' reports. Historical scores therefore rest on a changing mix of evidence, not on independent confirmation of
+every input. Five of the six single benchmarks set beside the ECI are inputs to it: FrontierMath tiers 1--3 and tier 4, ARC-AGI-2, SimpleBench and METR's time horizons.
+LiveBench and LMArena are not.
+
+The \InvOrgless{} ECI models without an organization count in $F$ and $O$ but are neither leader nor follower;
+none attains $F(t)$ in the window.
+
+%==================================================================================================
+\section{The lag under every definition}\label{sec:lagrob}
+
+
+
+\paragraph{Lag conventions.} Months are calendar months of release; a model released in month $t$
+counts from $t$. $F$ and $O$ are running maxima from February 2023; ties keep the first model to reach
+a level. $L_O(t)=t-\min\{s\le t:F(s)\ge O(t)\}$ is 0 when the minimum is $t$ itself and when $O(t)$
+exceeds every earlier $F$; it is undefined before the first open-weight model; a month whose crossing
+falls at the grid's first month is flagged left-censored (none in the primary window).
+
+Worked example:
+if $F$ is 100 from month 1 and 110 from month 4, and $O$ reaches 100 in month 6, then $L_O(6)=5$
+(first reached in month 1) and $L_O(7)=6$ if nothing changes.
+
+Single-benchmark rows can have
+left-censored months (METR: five), kept at their censored values, which biases those means
+\emph{down} (the true crossing lies earlier). 
+
+\paragraph{What the lag cannot see.} Models used inside a lab before release are invisible to every lag here. METR's assessment of Anthropic
+\citep{metr2026accel} and OpenAI's reports on its own research \citep{openai2026viewinside,openai2026researchacceleration} both describe heavy internal use. OpenAI's figures are a
+company's report on itself, on metrics it chose. Its own version of the index, which adds internal benchmarks, rose 16.4 points a year since August 2025, a line fitted to nine record-setting \emph{releases}, so it does not measure unreleased models. Epoch's figure is 14, which is a linear fit to
+reasoning models that set a record on release, from September 2024, on data accessed 1 September 2026 \citep{barry2026ecitrend}. A linear fit to
+\emph{every} public record since September 2024 gives \EciOldSep{} points a year on the file of 3 November and \EciNewSep{} on that of 12 November (exploratory).
+
+\paragraph{Lags in horizon doublings.} The main text converts the mean lag into growth of the frontier's
+50\% time horizon on METR's tasks. This is a hypothetical conversion: no matched pair of models was tested. The doubling times come from a least-squares fit of log$_2$
+horizon on release date over the frontier records of METR's Time Horizon 1.1 file of 12 November 2026
+(\texttt{benchmark\_results\_1\_1.yaml}, sha256 aae31902\ldots): 6.0 months from 2019 (90\% 5.4--6.8,
+18 records), 4.1 from 2023 (3.7--4.6, 15) and 3.4 from 2024 (3.2--3.6, 13). These are the author's fits, not METR's. METR's own file gives 6.2 months (all years, stitched) and 4.2 from 2023 (interval 3.4 to
+5.2), because it leaves out models with horizons above 16 hours; our fits keep the one such model. METR's January 2026
+post gives 2.9 months from 2024 \citep{metr2026th11}. Across the 20 models scored on both scales, one ECI point corresponds to 0.21 doublings
+(correlation 0.99), so the ECI frontier trend of 16.6 points a year from 2023 (both on Epoch's file of 12 November) corresponds to a
+3.4-month doubling. A lag of $L$ months at doubling time $D$ is $L/D$ doublings, a horizon ratio of
+$2^{L/D}$:
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Lag & Months & $D=6.0$ & $D=4.1$ & $D=3.4$ \\
+\midrule
+ECI, primary (mean) & \LagMean & 1.04 (2.1$\times$) & 1.52 (2.9$\times$) & 1.84 (3.6$\times$) \\
+ECI, Epoch's refits, 5th percentile & \XJointLo & 0.87 (1.8$\times$) & 1.28 (2.4$\times$) & 1.54 (2.9$\times$) \\
+ECI, Epoch's refits, 95th percentile & \XJointHi & 1.40 (2.6$\times$) & 2.04 (4.1$\times$) & 2.47 (5.5$\times$) \\
+Epoch's catch-up rule, approximated & \LEMean & 0.54 (1.5$\times$) & 0.80 (1.7$\times$) & 0.96 (1.9$\times$) \\
+METR horizons (left-censored) & \METRMean & 1.94 (3.8$\times$) & 2.84 (7.2$\times$) & 3.43 (10.8$\times$) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Doublings, with the horizon ratio in parentheses. The conversion takes each doubling time as
+fixed over the window and treats a month on the ECI frontier as a month on the horizon frontier. If
+frontier progress slows with compute \citep{whitfill2025compute}, a month of lag stands for fewer
+doublings.
+
+\paragraph{Epoch's catch-up rule.} We approximate it by month: the lag runs to the first month whose record model beats today's best open-weight model in more than 95\% of paired draws.
+Epoch works by day, uses its joint refits and takes the most recent date on which the leader was not significantly better \citep{edwards2026open}. Means in months:
+
+\begin{center}\small
+\begin{tabular}{@{}l r r r r@{}}
+\toprule
+Source and period & Point rule & Significance rule & Difference & Same, joint samples \\
+\midrule
+This paper, Jan.\ 2024 to Oct.\ 2026 & \LagMean & \LEMean & \RuleDiff & \RuleJoint \\
+This paper, Jan.\ to May 2026 & \RuleMayPt & \RuleMay & \RuleMayDiff & \RuleMayJoint \\
+Epoch, 1 Jan.\ to 28 May 2026 & 6 & 4 & 2 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The size of the rule's effect depends on the window. Epoch's figures are rounded; its significance figure is lower than ours in the same months, and we have not traced why. The last
+column pairs Epoch's 500 joint samples instead of independent draws (exploratory).
+
+Single-benchmark rows use each benchmark's own scale and window (T in the last column); FrontierMath
+has 7--9 months of data. The METR time-horizon row uses Epoch's copy of METR's results as an aggregate
+lag; no per-agent value appears in this paper. LiveBench's trend interval excludes zero (\LiveTrend,
+90\% \LiveTrendNinety), unadjusted and on a different window. For very short series the symmetric
+intervals can reach below zero; a negative endpoint marks imprecision, not a plausible negative lag.
+Months with left-censored crossings give lower bounds; the means excluding those months are not computed.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Post-freeze: each single-benchmark lag and the primary lag on their common months (EWC, point
+series; trend by the union rule, months a year). Window and number of months in the second column.}\label{tab:common}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}l l r l r l r l@{}}
+\toprule
+Benchmark & Common window (T) & Bench.\ mean & 90\% & Primary mean & 90\% & Bench.\ trend & 90\% \\
+\midrule
+\tabinput{tables/supp_common.tex}
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[!ht]
+\centering
+\caption{Window-mean lag (months) with the EWC interval of record (point series; no ECI error) and
+Newey--West fixed-$b$ with Rubin's rule over 999 ECI draws beside it; $p$ against six months; trend
+by the union rule (months a year). No row carries a label or adjustment. \textsuperscript{a}5 months left-censored
+at the start of the benchmark's table, kept at their censored values.}\label{tab:lagrob}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}l r l l l r l r@{}}
+\toprule
+& Mean & EWC 90\% & $p$ & NW+Rubin 90\% & Trend & Union 90\% & T \\
+\midrule
+\tabinput{tables/lagrob.tex}
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+%==================================================================================================
+\section{Score error and the revised index}\label{sec:joint}
+
+Everything in this section is exploratory. The rule for each new calculation was committed to the decision log on 22 December 2026, before it ran and after the main results and an outside review had been seen; the rule for the GPT-4 Turbo date was added after the other new results. The independent draws are older (Table~\ref{tab:status}).
+
+\paragraph{The joint samples.} They are in the 3 November archive (sha256 8c460ae734\ldots), in the file \texttt{epoch\_\allowbreak capabilities\_\allowbreak index/\allowbreak eci\_\allowbreak bootstraps.json}: \JtN{} refits of the old
+least-squares index, each on benchmark results resampled within each model. We checked that the member's model names equal those of the score table one to one (271 models), that each refit holds a score for every model (no missing value, one shared
+index), and that the samples' 5th and 95th percentiles equal the published intervals to rounding. The two anchor models, Claude 3.5 Sonnet and GPT-5, are fixed at 130 and 150 in every refit.
+
+In each refit a model keeps one score for all months. Both record curves, the list of records and their matches are then rebuilt:
+
+\begin{center}\small
+\begin{tabular}{@{}l r r r@{}}
+\toprule
+& Point scores & Records rebuilt & Records held fixed \\
+\midrule
+Records & \KMn & \JtRec{} (median \JtRecMed) & \KMn \\
+Matched within six months, share of judged & 41\% & \JtShare\% (\JtShareMed\%) & \FxShare\% (\FxShareMed\%) \\
+Median wait, months & \KMmedian & \JtMed{} (7) & \FxMed{} (7) \\
+Median wait undefined & & \JtUndef{} of \JtN & 0 of \JtN \\
+Fewer than half matched within six months & & \JtHalf\% & \FxHalf\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Ranges are the middle 90\% of refits, with the median in parentheses. In the last column the \KMn{} record models of the point scores stay the records and only the open-weight curve is
+rebuilt, so it isolates the matching.
+
+\paragraph{Why these samples lead.} The mean lag over the window has a median of \XJointMed{} months and a middle 90\% of \XJointLo--\XJointHi. Drafts through v13.2 led with independent normal draws, \SoLo--\SoHi. The author switched on 22 December, after both ranges had been seen
+and on a reviewer's advice, because the refits keep skew and dependence. Epoch's report on its new method says that with ten scores for the median model and as few as four, the spread across refits is not a reliable measure of
+the real uncertainty \citep{alvarez2026bayes}. So the range describes refits; it is not a probability statement about the true lag.
+
+\paragraph{Independent draws, now a sensitivity check.} We draw each model's score \SoB{} times from a normal distribution with the width of its published interval, independently across models and fixed across months. The window mean has a median of \SoMed{} months, a middle 90\% of
+\SoLo--\SoHi{} and a middle 95\% of \SoLoTwo--\SoHiTwo; the point value \LagMean{} lies above \SoBelow\% of the draws. A shift common to all scores would leave every crossing unchanged; errors that differ by group would not.
+With half of each model's score variance common to its organization the middle 90\% is \LcOrgLo--\LcOrgHi, and common to its release year \LcYrLo--\LcYrHi. The June 2024 lag has a median of \XJuneMed{} months in the independent draws (10 or more in \XJuneShare\%) and 15 in Epoch's
+refits (\XJuneJoint\%).
+
+\paragraph{The files of 3 and 12 November.} Between them Epoch moved from least squares with a ridge penalty and bootstrap intervals to a Bayesian model with credible intervals, and from dropping models with fewer than four benchmark scores to
+requiring at least four scores between 0.1 and 0.9 after normalization \citep{epochchangelog2026}. The later file (sha256 eec3210452\ldots) also holds newer benchmark results. Main Table~\ref{M-tab:files} compares them in steps: 252 models are in both, 19 only in the first and 4 only in the second. Dropping
+the 19 changes nothing, so every difference comes from the scores or from added models. Three months move:
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{@{}l r r >{\raggedright\arraybackslash}X@{}}
+\toprule
+Month & 3 Nov. & 12 Nov. & What changed \\
+\midrule
+June 2024 & 15 & 5 & Qwen2-72B now scores above GPT-4 (Mar 2023); its level was first reached by GPT-4 Turbo (Nov 2023), dated January 2024 \\
+June 2026 & 7 & 6 & GLM-5.2 now scores above Gemini 3 Pro; first reached by GPT-5.2 Pro \\
+October 2026 & 7 & 6 & only with all models: Kimi K3.1 Pro, new in the file, replaces DeepSeek V4.1 Flash 1017 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent The new file has one more record, Claude Fable 5 in June 2026. In its own \JtN{} samples, drawn from the Bayesian model, the window mean has a median of \NewMed{} months and a middle 90\% of \NewLo--\NewHi, and the June 2024 lag is 10 months or more in
+\NewJuneShare\%. (These samples reproduce the published 12 November intervals only to within 1.9 points.) Separating method from data would need both methods fitted to the same benchmark results, which we did not do.
+
+\paragraph{Dates.} Two checks. First, for all 19 models that held the open-weight record in the window, the weights' repository on Hugging Face was created or filled in the month Epoch gives (read on 22 December; two gated repositories of Meta
+show a creation date only), so no lag changes. In the 12 November file, Kimi K3.1 Pro is dated 23 October although its weights appeared in November; with that date October's lag returns to seven. Second, Epoch files two versions of GPT-4 Turbo under
+one entry dated 25 January 2024, the first of them released on 6 November 2023. With the earlier date the record's wait becomes eight months instead of six: 6 of \XJudged{} records are then matched within six months, the median wait stays seven and the mean lag \LagMean. On the 12 November
+file the same change gives a mean of 5.94 and a June 2024 lag of seven.
+
+%==================================================================================================
+\section{Waits, record by record}\label{sec:catchup}
+
+\begin{table}[!ht]
+\centering
+\caption{Public frontier records (months in which $F$ rose) and the months until each was matched by the best open-weight
+model and by any model from another organization (exploratory). ``Open after $n$'': unmatched after $n$ months, at the October 2026 cut-off.}\label{tab:catchup}
+\small
+\begin{tabular}{@{}l l r r r@{}}
+\toprule
+Month & Model & ECI & Open-weight match & Other-lab match \\
+\midrule
+\tabinput{tables/supp_catchup.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Counting at six months.} Three waits are shorter than six months and four are exactly six, in whole calendar months. Eight records were matched later, and two were still open after at least six months of follow-up. That makes
+\XWithin{} of \XJudged. The records of July and September 2026 had three months and one month of follow-up. Restricted to records set in 2024--2026, the count is 7 of 16, and at most 9 of 18.
+
+\paragraph{Why the median is known.} Four records are unresolved, but the median of \KMn{} waits is the tenth in order. At most \HalfMost{} waits are six months or less, even if both recent records are matched in time, and at least \SevenLeast{} are seven or less. The tenth is
+therefore seven, whatever the unresolved waits turn out to be. The argument needs no assumption about independence or censoring. It applies to these records on the point scores only.
+
+\paragraph{Matches by another lab.} The last column counts any publicly usable model of another organization, open or closed. \OthMatched{} of \KMn{} records were matched, after a Kaplan--Meier median of \OthMed{} months, \OthMonth{} of them in the next month. This is a different quantity from the
+other-lab \emph{lag} of \FolMean{} months, which averages over calendar months.
+
+\paragraph{Dependence.} The 15 matched records were matched in only eight distinct months (July 2024:
+4; December 2024, January 2026, April 2026, July 2026: 2 each; January, July and September 2025: 1
+each). One open release can clear several records, so the records are not independent event histories.
+Post-freeze, resampling the \KMclClusters{} clusters (the eight matching months and the four censored
+records) with replacement, B = 999, gives a percentile interval for the median of \KMclNinety{} (90\%)
+and \KMclNinetyFive{} (95\%) months (\KMclUndef{} resample had no defined median).
+
+The Kaplan--Meier
+curve is descriptive. The cluster bootstrap is not a validated correction: its clusters are defined by
+the outcomes (the matching month), censored records are treated separately, and it does not regenerate
+releases and catch-up events together, so its agreement with the conventional interval is weak evidence
+about the uncertainty.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{../figures/catchup.pdf}
+\caption{Kaplan--Meier curve of catch-up times (censored records marked; numbers at risk below the
+axis) and the frozen run's single-chain posterior of the hierarchical model by prior (the four-chain
+rerun is in Table~\ref{tab:hier}).}
+\end{figure}
+
+\paragraph{Hierarchical model (S6), a secondary description.} The model, like the Kaplan--Meier
+curve, treats records as independent and is kept as a description, not as inferential evidence; its
+four-chain rerun is a computational audit and agreement of medians across chain counts is not
+corroboration. The ``Mansfield'' prior centers the mean catch-up time on 12 months, from
+\citet{mansfield1985}'s survey finding that the detailed nature of a new product or process
+``generally leaks out within about a year'' (with \citet{mansfield1961} on imitation speeds); sd 0.42
+on the log hazard puts 90\% of its mass on 6--24 months. Its applicability to open-weight AI releases is
+an assumption, which is why the weak prior is shown beside it.
+
+Exponential catch-up hazard by tercile
+of the record level,
+$\log\lambda_g=\mu+\sigma\eta_g$, $\eta_g\sim N(0,1)$, censored likelihood
+$\sum_g d_g\log\lambda_g-\lambda_g E_g$ (events $d_g$, exposure months $E_g$). Prior on $\mu$: normal
+centered on $\log(1/12)$ per month with sd 0.42 (Mansfield) or 2.0 (weak); $\sigma\sim$ half-normal(1).
+
+Sampler: one chain of adaptive random-walk Metropolis (own code, recovery-tested), 4,000 burn-in and
+\MansDraws{} retained draws, acceptance \MansAcc{} and \WeakAcc; effective sample sizes and other
+convergence diagnostics are not stored in the frozen record. Post-freeze, the same sampler was rerun
+with four chains (seeds: the frozen one, 2, 3, 4); chain 1 reproduces the frozen posterior exactly.
+Split $\hat R\le\HzRhatMax$ and bulk ESS $\ge\HzEssMin$ for every quantity (Table~\ref{tab:hier}); the
+four-chain medians are close to the frozen ones. The numbers stay out of the main claims.
+
+Reported: posterior medians of the
+central-hazard waiting time $e^{-\mu}$ (not a mean over records, which would be
+$e^{-\mu+\sigma^2/2}$ under this model) and of $1/\lambda_g$. Under the weak prior the induced
+prior on waiting times is very wide (log-normal with sd 2.0 on the log scale). Results: \MansMed{}
+months (90\% \MansNinety; 95\% \MansNinetyFive) and \WeakMed{} (90\% \WeakNinety; 95\%
+\WeakNinetyFive). By tercile (Mansfield prior): low \MansLow{} (\MansLowNinety), mid \MansMid{}
+(\MansMidNinety), high \MansHigh{} (\MansHighNinety). Terciles follow calendar time and the top one is
+heavily censored, so the comparison is exploratory.
+
+The model keeps independent record likelihood
+contributions and an exponential waiting time; the four-chain diagnostics address computation, not these
+assumptions, and we did not run posterior predictive or tail checks.
+
+\begin{table}[!ht]
+\centering\small
+\caption{Hierarchical catch-up model, four chains (post-freeze): posterior median, 90\% interval,
+split $\hat R$, bulk ESS and MCSE of the median. Waits in months; $\mu$, $\log\sigma$, $\eta$ on the
+log-hazard scale.}\label{tab:hier}
+\begin{tabular}{@{}l l r l r r r@{}}
+\toprule
+Prior & Quantity & Median & 90\% & $\hat R$ & ESS & MCSE \\
+\midrule
+\tabinput{tables/supp_hier.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+%==================================================================================================
+\section{The two planned tests}\label{sec:tests}
+
+\paragraph{Estimands and margins.} H1a is the window mean $\bar L_O$ against a reference of six
+months, equivalence margin three months. H1b is the linear trend in $L_O(t)$ against zero, margin two months a year. The
+author chose the six-month reference \emph{knowing} Epoch's published estimates of 3--7 months, so that the test
+could fail in either direction.
+
+\paragraph{Decision rule (frozen).} H1a and H1b form the confirmatory family. A result is \lab{detected},
+with its sign, if its Holm-adjusted $p$ is below 5\% \citep{holm1979}; \lab{no difference of practical size} if
+its 90\% interval lies inside $\pm\Delta$; and \lab{inconclusive} otherwise, which is never read as ``no
+effect''. Holm applies to the difference tests only. The individual 90\% intervals do not control the error rate of the two equivalence readings together; neither reading was reached, so nothing depends on it.
+
+\paragraph{Estimators (frozen).} The interval of record for H1a is an
+equal-weighted cosine (EWC) interval with $t$ critical values \citep{lazarus2018} on the point
+series. Newey--West with fixed-$b$ critical values \citep{neweywest1987,kiefer2005}, combined by Rubin's
+rule over 999 independent score draws \citep{rubin1987}, is reported beside it. H1b is the union of the 90\% intervals from a levels-trend regression and a
+regression in differences.
+
+\begin{table}[!ht]
+\centering
+\caption{The two confirmatory estimates. Intervals 90\% and 95\%; $p$ raw and Holm-adjusted; $\Delta$ the
+margin; power at $\pm\Delta$ from the dry-run cell nearest the data (H1a: $\rho=0.8$, T = 33, $\alpha=0.05$, a
+shift of three months in the mean, size 0.19 at zero shift, so inflated by over-rejection; Table~\ref{tab:precision} quotes the real-layout dry run instead). Point estimates and H1a's interval are
+frozen; H1b's interval and $p$ use the corrected score draws (Section~\ref{sec:issues}).}\label{tab:headline}
+\small\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{@{}l r l l l l r l l@{}}
+\toprule
+& Est. & 90\% & 95\% & $p$ & adj.\ $p$ & $\Delta$ & Power & Label \\
+\midrule
+\tabinput{tables/headline.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What the results mean.} All 34 months are observed. With the models and scores fixed, the mean is known; score error asks how much that number moves (Section~\ref{sec:joint}). The intervals here answer another question: what other release histories could have given, if the 34
+values are one draw from a continuing process. That needs assumptions about how plateaus and jumps recur, and no model of releases was fitted. For H1a, six months is inside the interval, whose upper end of 9.07 passes the 3--9 month region by 0.07. For H1b, the interval allows
+large changes in both directions, far beyond the margin. Both Holm-adjusted $p$-values are \LagHolm.
+
+\paragraph{Coverage and power.} The H1a interval is too narrow for a persistent series. At persistence 0.80 and 33 months, the nominal 90\% interval covered the target in 80.8\% of simulations (Monte Carlo standard error 1.2 percentage points). That was the grid cell nearest
+to our data, whose estimated persistence is \RhoHat{} with 34 months; it is not coverage at our values. A separate interval, size-adjusted on simulated AR(1) series at persistence 0.68 and 34 months, is \SANinety. The mean test also rejected too often in persistent simulations, and the trend test
+had power of 0 to 13\% at its margin.
+
+\begin{table}[!ht]
+\centering
+\caption{What the H1 design could detect, from the dry run on the real data layout with simulated
+outcomes (plan, section 12, fixed before the freeze; T = 34, simulated AR(1) lag series). MDE:
+smallest effect detected with 80\% power in both directions; $\rho$: persistence of the simulated lag
+series. Table~\ref{tab:headline} quotes a different cell (0.82: the AR(1) grid of the findings
+rule, $\rho=0.8$, T = 33, $\alpha=0.05$, with size 0.19 at zero shift); both are inflated by
+over-rejection at $\rho\ge0.8$.}\label{tab:precision}
+\begin{tabularx}{\textwidth}{@{}l l X X@{}}
+\toprule
+& $\Delta$ & MDE & Power at $\pm\Delta$ \\
+\midrule
+H1a lag & 3 months & 3 months ($\rho\le0.5$); 4.5 months ($\rho\ge0.8$) & 1.00 ($\rho$ 0), 0.89 ($\rho$ 0.5), about 0.70 ($\rho\ge0.8$; size 0.13--0.41) \\
+H1b trend & 2 months/year & not reached by 4 months/year & 0.00--0.13 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Estimator settings.} EWC: $\nu=\mathrm{round}(0.4\,T^{2/3})$ cosine terms ($\nu=4$ at
+$T=34$), $t(\nu)$ critical values, on the point-estimate series. Newey--West: Bartlett kernel,
+bandwidth $1.3\sqrt{T}$, fixed-$b$ critical values; Rubin's rule $V=\bar V_{\text{HAC}}+(1+1/B)
+V_{\text{between}}$ over $B=999$ independent normal draws of each model's ECI
+($\text{sd}=(\text{CI}_{hi}-\text{CI}_{lo})/3.29$, because Epoch publishes 90\% intervals; the two
+models without an interval at their point values; no cross-model covariance). 
+
+Each model's score is drawn once per draw and reused across the
+whole record curve, so a draw moves every month in which that model is a record; error shared across
+models is not represented. Rubin's rule is applied to a nonlinear functional of the draws (record curves)
+as an approximation. The Newey--West--Rubin interval is centered on the point-series statistic
+(\LagMean{} months), not on the mean over draws (\LagMeanDraws): the draws enter only the variance. The
+difference between the two centers is itself a symptom of the nonlinear record selection (noise raises both curves' maxima, unevenly).
+
+EWC is the estimator of record by the frozen rule, not a claim of reliable
+coverage (see above); the size-adjusted
+alternative uses critical values calibrated at $\rho=0.68$, T = 34 on simulated AR(1) series and holds only for them. For H1a the Newey--West--Rubin 90\% interval is slightly wider than the EWC
+one: within-draw HAC variance \ensuremath{1.07^2}, between-draw share \LagShareBetween\%,
+total se \LagNWse{} with a fixed-$b$ critical value of about 2.10, against the EWC se \LagSE{} with
+$t_4=2.13$.
+
+Union rule: the envelope of the 90\% intervals of the
+levels-trend (fixed-$b$) and differences regressions; its $p$ is the larger of the two when signs
+agree and 1 when they differ.
+
+\subsection*{How the design was chosen}
+
+Dates and decisions are logged in the author's internal decision log; times are PST.
+
+\paragraph{What was known before the outcome analysis.} Published lag estimates (Epoch's 3--7 months,
+Krasnov's figures) and the real data layout (names, counts, date ranges and labels, no outcomes).
+
+\paragraph{Drafting (28 October 2026).} The author resolved thirteen open questions. Two departed from the
+draft: the H1a reference became six months rather than twelve (with Epoch's estimates in view), and the throughput
+tests (H2, no longer reported) became secondary rather than confirmatory. A prior-art audit the same day added Epoch's catch-up rule
+as a robustness row and disclosed Krasnov's estimates as seen.
+
+\paragraph{The dry run on simulated data (31 October 2026).} The dry run used seven checks with criteria fixed in advance.
+Lag construction recovered planted lags exactly without noise, but with ECI noise the window-mean lag
+was biased down by 0.36 to 0.54 months (check~1 failed). The Newey--West fixed-$b$ interval for H1a
+covered 85--95\% in only 4 of 21 cells (check~2 failed). The H1b union interval passed. The interval for
+the cost comparison, no longer reported, over-covered on simulated data (check~4 failed), and the size of the throughput
+tests, also no longer reported, fell outside 3--8\% in 7 of 12 null
+cells (check~5 failed).
+
+\paragraph{Author decisions (2 November 2026).} (1) Disclose the noisy-lag bias; no correction. (2)
+Compare ten H1a intervals on check~2's cells, with the candidate set, the rule and the fallback (EWC on
+the point series) written first. EWC won with 12 of 21 cells; no candidate passed all 21, so the
+fallback applies. (3) Make the cost comparison (H1c) descriptive,
+outside the confirmatory family. (4) Keep the H1b union rule. (5) Calibrate the
+throughput tests by a bootstrap.
+
+\paragraph{The freeze and after (5 November 2026 onward).} The dry run on the real layout produced
+Table~\ref{tab:precision}; the document was tagged at 17:18 and the real run (17:24--17:34) passed every
+guard. The missing reporting item (H1a coverage, deviation~1) was logged at 17:54 and accepted at 19:58. From 11
+November the author decided which exploratory analyses to run; each was specified before it ran
+(Section~\ref{sec:status}). The dry run had used the frozen reading of Epoch's intervals. Rerun on 22 December with the
+right conversion, checks~1 and~2 give a bias of \DBiasLo{} to \DBiasHi{} months and the same counts, \DNwCells{} and
+\DEwcCells{} of \DCells{} cells, so EWC would still have been chosen.
+
+%==================================================================================================
+\section{Deviations and the fate of every planned analysis}\label{sec:issues}
+
+Times PST (UTC $-$8). Tag \texttt{prereg-p8-v1} (an internal name): 5 November 2026, 17:18:19. Frozen run: 17:24--17:34
+(01:24--01:34 UTC, 6 November). Proposed deviation 1 logged: 17:54 (commit 1fcec24). Run results
+committed: 17:55. Author acceptance of deviation 1 and the post-freeze choices: 19:58 (commit f8b9043).
+
+\begin{enumerate}
+\item \textbf{Frozen-code changes: none.} The guarded runner checked the tag, the preregistration's
+and configuration's hashes and every module of this paper, and ran to the end (489 s). The repository's main
+branch moved during the run, by files of another paper only.
+\item \textbf{Reporting corrections.} Deviation 1: the real-data loader did not pass the table for
+H1a's ``coverage at persistence'' item, so the frozen run wrote it as null; it was computed afterwards
+with the frozen functions: $\hat\rho = \RhoHat$, nearest cell $\rho$ \DevCellRho, T \DevCellT, coverage
+\DevCov{} (MCSE \DevMCSE) in that cell.
+\item \textbf{Correction of the score draws} (deviation 2, approved by the author on 22 December 2026). The
+frozen code converted Epoch's 90\% intervals into standard deviations as if they were 95\% intervals (dividing by
+3.92, not 3.29). Every result that uses the draws was rerun once with the right divisor and the same seeds: the
+90\% range of the mean lag in the independent draws moved from 4.74--7.71 to \SoLo--\SoHi{} months, the lag under Epoch's rule from 3.50 to
+\LEMean, and the 90\% interval of the trend from ($-$9.05 to 6.87) to (\TrendNinety) months a year. No label or test
+decision changed. The dry run that chose the design had used the same reading, so its score noise was about 16\% too small.
+The two checks behind that choice that use score noise were rerun with the right conversion (exploratory): the bias of the mean lag from noisy scores
+is \DBiasLo{} to \DBiasHi{} months instead of 0.36 to 0.54, and the Newey--West and EWC intervals still pass in \DNwCells{} and \DEwcCells{} of \DCells{}
+cells. The design was not changed.
+\item \textbf{Other.} The frozen preregistration file's header still
+reads ``Approved text, not yet frozen''; it is a frozen path and is left unchanged
+(decision log, 10 November 2026).
+\end{enumerate}
+
+\begin{table}[!ht]
+\centering\scriptsize
+\caption{What happened to each planned analysis. The frozen run was made on 5 November 2026, 17:24--17:34; its results were first seen that evening. All withdrawals are dated 22 December 2026 and were decided with the results known.}\label{tab:fate}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.7cm} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+Planned analysis & Role & Fate & Notes \\
+\midrule
+H1a mean lag; H1b trend & confirmatory & reported, both inconclusive & H1b's interval and $p$ corrected on 22 December (deviation 2): 90\% ($-$9.05 to 6.87) became (\TrendNinety), $p$ 0.803 became 0.809 \\
+S1 other-lab lag; S6 hierarchical waits & secondary & reported without adjusted $p$ & S1's adjusted $p$ had been computed together with S2 and is not recalculated as if S1 had stood alone \\
+12 other lag definitions & robustness & reported (Table~\ref{tab:lagrob}) & \\
+H1c cost comparison & descriptive since 2 Nov., before the freeze & computed; reported through v12.5; withheld & rights unclear; extended in exploratory analyses of 11--16 November, also withheld \\
+S2 price premium; dollar conversion (section 11) & secondary; magnitude & computed; reported through v12.5; withheld & rights unclear \\
+Lag on the capability scale of \citet{zhu2026} & robustness & computed; reported through v12.5; withheld & rights unclear: scale partly estimated on scores that Artificial Analysis runs or hosts \\
+H2a drug approvals; H2b generating capacity; H2c chip capacity & secondary, own correction & computed; reported through v13; dropped & scope. All three inconclusive. Side check on H2b in levels: unadjusted $p=0.006$. Later looks canceled; none had been taken \\
+S3 clinical trials; S4 grid queue; S5 fab construction & secondary & computed; reported through v13; dropped & scope. None had an unadjusted $p$ below 0.15. Side check on S3 without untyped start dates: unadjusted $p=0.006$ \\
+Section 10.4 scenario & descriptive & never computed & not computable as specified \\
+Section 14 tipping points & monitoring & computed after the freeze & Section~\ref{sec:status} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{The withheld results.} Their inputs are token counts, prices and benchmark scores that originate with Artificial Analysis. We did not take them from that provider. They came with version 1.0.1 of the replication archive of \citet{zhu2026} (\texttt{price-of-intelligence-v1.0.1.zip}, sha256
+7560ba942b\ldots), downloaded from Zenodo on 23 October 2026. The archive states CC BY 4.0 for its data. The author could not establish whether that license covers publishing results derived from the provider's values, asked the provider on 4, 9 and 16 December 2026, had no answer by 22 December, and
+withheld the results until this is clear. The reason is the author's account; the files cannot establish a motive.
+
+\paragraph{What can be checked.} The stored estimates of the dropped throughput tests are not restricted, but the author left them out of the public repository because the paper no longer covers them; \texttt{WITHHELD.json} gives the sha256 of the file that holds them. For the withheld results the record shows the frozen plan, the run times and the sha256 of the full result file (\texttt{findings.yaml}, 3c8483d0\ldots), but not the values. The public copy of the plan marks each place where a withheld value stood. The decision log named in this supplement is an internal file. It is not public, because it holds withheld values and entries on other studies.
+Two dated amendments give the changes to the plan: \texttt{preregistration/\allowbreak amendment\_\allowbreak 2026-11-11.md} and \texttt{\ldots\_2026-12-22.md}. The second gives the provider's terms as the reason for the withdrawal; this version
+states the reason more exactly, as unclear rights.
+
+%==================================================================================================
+\section{Status of each result}\label{sec:status}\label{sec:questions}
+
+Frozen results come from the guarded run of 6 November 2026 (UTC; 5 November Pacific) (settings: module \texttt{settings}; record
+\texttt{findings.yaml}, sha256 3c8483d0\ldots). Every later analysis was specified in the decision log
+before it ran, after earlier outcomes had been seen; each module first
+reproduces the frozen or stored numbers it builds on and stops if they differ. Inputs: the frozen run's
+raw vintages (ECI 2026-11-03 07:11 UTC, 8c460ae734), except the two files of 12 November named in Sections~\ref{sec:lagrob} and~\ref{sec:joint}.
+
+\begin{table}[!ht]
+\centering\scriptsize
+\caption{Result status. ``Seen'': related outcomes already seen when the analysis was specified.}\label{tab:status}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.6cm} l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{2.2cm}@{}}
+\toprule
+Result & Specified & Seen & Code / output & Status \\
+\midrule
+H1a, H1b, S1, S6 & 5 Nov (tag) & none (layout only) & \texttt{settings}, \texttt{lag} / \texttt{findings.yaml} & frozen \\
+H1a coverage at persistence & 5 Nov, 17:54 & frozen run & \texttt{coverage\_\allowbreak at\_\allowbreak persistence.json} & deviation 1, accepted \\
+Size-adjusted H1a, KM clusters, common windows, tipping points & 11 Nov & frozen results & \texttt{november\_\allowbreak checks}, \texttt{tipping\_\allowbreak points} & post-freeze \\
+Monitoring power, four chains & 11 Nov & earlier drafts & \texttt{monitoring\_\allowbreak and\_\allowbreak chains} & exploratory \\
+Score-only distribution of the mean lag & 16 Nov & earlier drafts & \texttt{corrected\_\allowbreak draws} & exploratory \\
+Correlated score errors & 16 Nov & earlier drafts & \texttt{correlated\_\allowbreak errors} & exploratory \\
+Lag in horizon doublings & 3 Dec & earlier drafts & arithmetic on stored values & descriptive \\
+Corrected score draws & 22 Dec & all results & \texttt{corrected\_\allowbreak draws} & deviation 2, approved \\
+Records matched within six months, slope from July 2024, June 2024 draws, Epoch's joint samples, ECI and METR fits & 22 Dec & all results & \texttt{records\_\allowbreak and\_\allowbreak trends} & exploratory \\
+Dry-run checks 1 and 2 with the right conversion & 22 Dec & all results & \texttt{corrected\_\allowbreak design\_\allowbreak checks} & exploratory \\
+Records and waits in the joint samples, 12 November file, matches by another lab, Epoch's rule by window, dates & 22 Dec & all results and the review & \texttt{joint\_\allowbreak samples\_\allowbreak and\_\allowbreak files}; \texttt{replication/\allowbreak lag\_table.py} & exploratory \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{From the public scores to the lag.} \texttt{open\_weight\_lags/\allowbreak replication/\allowbreak lag\_table.py} needs only Python and Epoch's published score table (CC BY 4.0; copy in the folder, sha256 01dc\ldots). It writes the 34 monthly rows
+and the record table, with model names (Epoch's IDs), dates, scores, licenses, ties and unresolved waits, and the hashes of its input and output. It shares no code with the paper's analysis. A test checks that it recovers \LagSum{} lag-months, \XWithin{} of \XJudged{} records and every stored monthly value. A second script, \texttt{joint\_range.py}, rebuilds the range \XJointLo--\XJointHi{} from Epoch's \JtN{} samples, also in the folder.
+
+\paragraph{The full build.} \emph{What the build reads.} Every table, figure and in-text number is written from one
+file, \texttt{lag\_record.json}. It holds the lag and wait entries of the frozen record and of
+the later outputs, copied without change except for the corrected score draws
+(Section~\ref{sec:issues}); \texttt{lag\_record\_sources.json} lists the sha256 of each source file
+and of the extract. The build stops if the extract's hash differs. The source files also contain
+the cost and throughput results and are not released.
+
+\emph{Command.} \texttt{make paper OUT=<dir>} runs \texttt{open\_weight\_lags/build.sh}: it writes the tables and
+macros (\texttt{make\_tables.py}), writes the figure inputs (\texttt{make\_inputs.py}), draws the figures with R
+(\texttt{make\_figures.R}) and runs \texttt{tectonic} on the supplement, the paper and the plain-language version.
+Python from \texttt{uv.lock}, R 4.6 from \texttt{renv.lock}.
+
+\emph{Estimates.} The frozen run used seed 8008 and computed the lag before the cost comparison. The runner
+refuses to start unless every module, the configuration and the preregistration equal the tag. Each post-freeze module first reproduces
+the stored numbers it builds on (to $10^{-9}$ or closer) and stops if they differ. The inputs and their hashes are in
+Table~\ref{tab:manifest} (Epoch's 12 November file: \texttt{eec3210452}\ldots). No one outside the project has reproduced them.
+
+
+\paragraph{Monitoring amendment.} The tipping points below showed that the original schedule of statistical assessments would be uninformative. A dated amendment written before any new data
+(\texttt{preregistration/\allowbreak amendment\_\allowbreak 2026-11-11.md})
+replaces the schedule: one H1 look on
+36 new months (power \MonHaPow{} at a three-month change in the mean lag, \MonHaPowBig{} at 4.5 months; the
+trend test cannot detect 2 or 4 months a year). A second amendment, of 22 December 2026, removes H1c and the looks at the
+throughput tests (H2a--c) from that plan and leaves the H1 look unchanged. No H2 look had been taken: the first needed data
+through October 2029. This paper will not update those tests. H1c had no look with a test and H2a--c had their own
+correction, so the H1 look's error rate is the same. Any refresh between looks is descriptive.
+
+The original plan is kept as the audit record.
+
+\paragraph{Tipping points of the original first look (plan, section~14; frozen functions).} H1 (12 new months,
+Holm inside $\alpha/3$): a mean lag is detected as different from six months only if it lies
+\TipAnec{} (necessary) to \TipAsure{} (sure) months away; ``about six months'' cannot be reached. H1b
+needs a trend of \TipBnec--\TipBsure{} months a year.
+
+\section{Source verification notes}\label{sec:verify}
+
+The main text's reference list omits the notes recording how and when each source was checked; for the sources
+cited in this supplement they are kept here. A note starting ``Partly checked'' or ``Not confirmed'' names what could
+not be confirmed. These notes record bibliographic checks, not checks of the substantive claims
+attributed to the sources.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

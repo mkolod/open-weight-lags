@@ -1,23 +1,23 @@
 # How Far Behind Are Open-Weight AI Models?
 
-Data, code and paper sources for Marek Kolodziej, *How Far Behind Are Open-Weight AI Models? Capability Lags, 2024–2026* (2026, version 14.1).
+Data, code and paper sources for Marek Kolodziej, *How Far Behind Are Open-Weight AI Models? Capability Lags, 2024–2026* (2026, version 14.2).
 
 **Summary.** For each month from January 2024 to October 2026, we ask how long ago any public model first reached the score that the best downloadable model has now, on the Epoch Capabilities Index. This lag averaged 6.24 months, and 4.89 from July 2024 on. In the middle 90% of Epoch's own 500 bootstrap refits, the overall mean lies between 5.23 and 8.38 months. The lag was 10 to 15 months in the first half of 2024, fell to two in July 2024 and has moved between 1 and 8 since. The June 2024 peak is fragile: 15 months on the scores used here, 5 on a file Epoch published nine days later with a new method. Open-weight models matched 7 of the 17 public records that can be judged within six months, and the median wait was seven months. Whether the gap is closing remains unclear.
 
-- Working paper with its supplement: [`working-paper/how_far_behind_open_weight_models.pdf`](working-paper/how_far_behind_open_weight_models.pdf) (version 14.1, 22 December 2026; paper pages 1–11, supplement pages 12–26).
-- Archive: each GitHub release is archived on Zenodo.
+- Working paper with its supplement: [`working-paper/how_far_behind_open_weight_models.pdf`](working-paper/how_far_behind_open_weight_models.pdf) (version 14.2, 22 December 2026; paper pages 1–11, supplement pages 12–26).
+- Archive: each GitHub release is archived on Zenodo, [doi.org/10.5281/zenodo.25554801](https://doi.org/10.5281/zenodo.25554801) (all versions).
 
 ## Rebuild the main numbers
 
 This needs Python 3.10 or later, no packages and no download:
 
 ```bash
-cd papers/p8_frontier/replication
+cd open_weight_lags/replication
 python lag_table.py      # 212 lag-months over 34 months (mean 6.24); 7 of 17 records matched within six months
 python joint_range.py    # 5.23 to 8.38 months over Epoch's 500 joint samples
 ```
 
-[`papers/p8_frontier/replication/README.md`](papers/p8_frontier/replication/README.md) describes the inputs and outputs.
+[`open_weight_lags/replication/README.md`](open_weight_lags/replication/README.md) describes the inputs and outputs.
 
 ## Rebuild the rest
 
@@ -26,8 +26,8 @@ python joint_range.py    # 5.23 to 8.38 months over Epoch's 500 joint samples
 ```bash
 uv sync --locked --extra dev
 .venv/bin/python -m pytest tests -q
-.venv/bin/python papers/p8_frontier/replication/rerun_estimates.py    # reruns the estimators, compares with the stored results
-make p8-paper OUT=/tmp/p8                                             # tables, figures and the three PDFs
+.venv/bin/python open_weight_lags/replication/rerun_estimates.py    # reruns the estimators, compares with the stored results
+make paper OUT=/tmp/lags                                           # tables, figures and the three PDFs
 ```
 
 `rerun_estimates.py` covers every result that reads the index. The single-benchmark and LMArena rows also need `--hub` and `--lmarena`, with the files listed in `data/provenance.jsonl`. Epoch overwrites its zip at each update, so the exact file may no longer be available.
@@ -42,24 +42,26 @@ make p8-paper OUT=/tmp/p8                                             # tables, 
 
 | Path | Contents |
 |--|--|
-| `papers/p8_frontier/replication/` | stand-alone scripts, Epoch's scores and samples, the monthly table and the record table |
-| `papers/p8_frontier/analysis/` | `lag_record.json`, the stored results behind every number; the later calculations; the note on the interval correction |
-| `papers/p8_frontier/paper/`, `popsci/`, `figures/` | the paper, the supplement, a plain-language version, the figures and their data |
-| `src/ailabor/` | the estimators, loaders and simulation checks |
+| `open_weight_lags/replication/` | stand-alone scripts, Epoch's scores and samples, the monthly table and the record table |
+| `open_weight_lags/analysis/` | `lag_record.json`, the stored results behind every number; the later calculations; the note on the interval correction |
+| `open_weight_lags/paper/`, `popsci/`, `figures/` | the paper, the supplement, a plain-language version, the figures and their data |
+| `src/open_weight_lags/` | the estimators, loaders and simulation checks |
 | `preregistration/` | the analysis plan, frozen internally on 5 November 2026, and its two amendments |
-| `config/` | the plan's settings |
+| `config/` | the settings the lag results read |
 | `data/provenance.jsonl` | the downloads of record: address, time, size, sha256 |
 | `tests/` | tests of the estimators and of the replication scripts |
 | `WITHHELD.json`, `MANIFEST.sha256` | what was left out, redacted or adapted, with the originals' sha256; checksums of this repository |
 
-Folder and module names are those the supplement prints. In the code and the plan, "Paper 8" or `p8` is this paper; other numbers are other studies by the author.
+Version 14.2 changes names, not numbers: version 14.1 used the file names of the author's internal repository, and that release keeps them.
 
 ## What isn't here
 
 - **Cost results.** The plan included a comparison of what open and closed models cost per task. Its inputs originate with Artificial Analysis, and whether results derived from them may be published was unclear. They are withheld; the paper says so in Section 6.1.
 - **Throughput tests.** Tests of drug approvals, generating capacity and chip capacity were computed and dropped, because the paper is now only about lags. The supplement states their outcome; the estimates aren't here.
-- **Internal files.** The decision log (`docs/decisions.md`), named in the paper and the code, is internal, and so are the commit hashes and the tag `prereg-p8-v1`. The plan was frozen internally, not registered publicly.
-- **Some modules are shortened** to the functions the lag results use. The code of those functions is unchanged.
+- **Internal files.** The author's internal decision log, named in the paper and the plan, isn't here. The commit hashes and the tag
+  `prereg-p8-v1` that the paper gives as evidence of the freeze belong to the internal repository. The plan was frozen internally, not registered publicly.
+- **References to other studies.** In the plan and its first amendment they are replaced by neutral wording. The plan's header gives the original's sha256.
+- **Code and settings this paper doesn't use.** What is kept computes the same numbers as before.
 
 ## Data
 

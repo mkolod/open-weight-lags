@@ -3,14 +3,14 @@ Licensing
 This repository uses two licenses:
 
 - Code is under the MIT License (below): src/, tests/, R/, renv/, config/, the
-  scripts in papers/p8_frontier/ (*.py, *.R, *.sh), and the project files
+  scripts in open_weight_lags/ (*.py, *.R, *.sh), and the project files
   (Makefile, pyproject.toml, uv.lock, renv.lock, .Rprofile).
 - The paper text, figures, tables, stored results and documentation are under
   the Creative Commons Attribution 4.0 International License (CC BY 4.0; legal
-  code below): papers/p8_frontier/ apart from its scripts, working-paper/,
+  code below): open_weight_lags/ apart from its scripts, working-paper/,
   preregistration/, and all *.md files.
 
-Third-party data. The files in papers/p8_frontier/replication/input/ are Epoch
+Third-party data. The files in open_weight_lags/replication/input/ are Epoch
 AI's, under CC BY 4.0: Epoch AI, "Capabilities & benchmarking",
 https://epoch.ai/benchmarks, retrieved 3 and 12 November 2026. The score tables
 are unchanged copies. The sample files are reshaped to one column per model and

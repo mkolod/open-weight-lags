@@ -1,0 +1,59 @@
+# The settings of the analysis plan (preregistration/analysis_plan.md) that the lag results read; values unchanged since the plan was
+# frozen. Settings of the analyses that this paper doesn't report are left out.
+
+windows:
+  eci_table_first: "2023-02"        # section 3.2: F and O from all ECI models from 2023-02
+  h1: {first: "2024-01"}            # last = cut-off
+cutoff: "2026-10"                   # last full month before the freeze of November 2026
+
+country_labels: {"United States of America": "United States"}   # ECI label -> label used in the code
+lmarena_license_map:                # section 9, LMArena row: license label -> accessibility class. A missing or
+                                    # unlisted label is "Unknown", never guessed.
+  Proprietary: "API access"
+  Apache 2.0: "Open weights (unrestricted)"
+  Apache-2.0: "Open weights (unrestricted)"
+  MIT: "Open weights (unrestricted)"
+  Non-commercial: "Open weights (non-commercial)"
+  CC-BY-NC-4.0: "Open weights (non-commercial)"
+  CC-BY-NC-SA-4.0: "Open weights (non-commercial)"
+  Mistral Research: "Open weights (non-commercial)"
+  MRL: "Open weights (non-commercial)"
+  AI2 ImpACT Low-risk: "Open weights (restricted use)"
+  DBRX LICENSE: "Open weights (restricted use)"
+  DeepSeek: "Open weights (restricted use)"
+  DeepSeek License: "Open weights (restricted use)"
+  Falcon-180B TII License: "Open weights (restricted use)"
+  Gemma: "Open weights (restricted use)"
+  Gemma license: "Open weights (restricted use)"
+  Jamba Open: "Open weights (restricted use)"
+  Kimi K3 license: "Open weights (restricted use)"
+  Llama: "Open weights (restricted use)"
+  Llama 2 Community: "Open weights (restricted use)"
+  Llama 3 Community: "Open weights (restricted use)"
+  Llama 3.1: "Open weights (restricted use)"
+  Llama 3.1 Community: "Open weights (restricted use)"
+  Llama 3.2: "Open weights (restricted use)"
+  Llama 4: "Open weights (restricted use)"
+  Llama-3.3: "Open weights (restricted use)"
+  MiniMax Community License: "Open weights (restricted use)"
+  Modified MIT: "Open weights (restricted use)"   # named, and not MIT itself
+  NVIDIA Open Model: "Open weights (restricted use)"
+  NexusFlow: "Open weights (restricted use)"
+  Nvidia: "Open weights (restricted use)"
+  Nvidia Open: "Open weights (restricted use)"
+  Nvidia Open Model: "Open weights (restricted use)"
+  OpenMDW-1.1: "Open weights (restricted use)"
+  Qianwen LICENSE: "Open weights (restricted use)"
+  Qwen: "Open weights (restricted use)"
+  Yi License: "Open weights (restricted use)"
+  tencent-hunyuan-community: "Open weights (restricted use)"
+  "": "Unknown"                     # missing
+  Other: "Unknown"                  # not a licence name: unrecognised
+  _unrecognised: "Unknown"          # any label not listed above
+
+inference:
+  B: 999                            # ECI draws
+  seed: 8008
+
+secondary:
+  s6_prior: {mansfield: [-2.4849066497880004, 0.42], weak: [-2.4849066497880004, 2.0]}

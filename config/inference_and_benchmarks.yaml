@@ -1,0 +1,23 @@
+# The simulated null of the fixed-b critical values, and the single benchmarks of the plan's section 9 (score column of each file).
+inference:
+  fixedb_sim:
+    T: 1000
+    reps: 40000
+    seed: 20261025
+robustness:
+  gaming_resistant:
+    min_shared: 2
+    benchmarks:
+      live_bench_external:
+        column: global_average
+      frontiermath_tiers_1_3_v2:
+        column: mean_score
+      frontiermath_tier_4_v2:
+        column: mean_score
+      arc_agi_2_external:
+        column: score
+      metr_time_horizons_external:
+        column: time_horizon
+        transform: log2
+      simplebench_external:
+        column: score_avg_5
